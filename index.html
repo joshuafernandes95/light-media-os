@@ -2480,7 +2480,7 @@
       }
       const list = thumbnails || [];
       const cardsHtml = list.length === 0
-        ? `<div class="helper-note" style="margin:8px 0 0;">No thumbnails saved yet. Click <b>✨ Generate A / B / C</b> above to create 3 EP01-style thumbnails with Nano Banana 2.1 and auto-save them to Drive!</div>`
+        ? `<div class="helper-note" style="margin:8px 0 0;">No thumbnails saved yet. Click <b>✨ Generate A / B / C</b> above to copy a 1-click Antigravity prompt (₹0) or drop Option A / B / C images into Drive <b>04_Final_Exports/Thumbnails</b>!</div>`
         : `
           <div class="thumb-grid">
             ${list.map(t => {
@@ -2562,6 +2562,23 @@
       `;
     }
 
+    function buildAntigravityThumbPrompt(e) {
+      const folderPart = e.folderUrl ? (' and upload them to its Drive folder (' + e.folderUrl + ' -> 04_Final_Exports/Thumbnails)') : ' and upload them to its Drive 04_Final_Exports/Thumbnails folder';
+      return 'Using the light-media-thumbnails skill (EP01 winning direct-to-camera style), generate 3 high-CTR A/B/C YouTube thumbnails (Option A, Option B, Option C) for ' + e.channel + ' — "' + e.topic + '"' + folderPart + '.';
+    }
+
+    async function copyAntigravityThumbPrompt() {
+      const e = ACTIVE_EP_OBJ;
+      if (!e) return;
+      const prompt = buildAntigravityThumbPrompt(e);
+      try {
+        await navigator.clipboard.writeText(prompt);
+        showToast('Prompt copied! Paste into any Antigravity chat to generate A/B/C thumbnails for ₹0 ✓');
+      } catch (err) {
+        window.prompt('Copy this prompt into any Antigravity chat:', prompt);
+      }
+    }
+
     async function openThumbStudio(forceReplan = false) {
       const e = ACTIVE_EP_OBJ;
       if (!e) return;
@@ -2569,6 +2586,26 @@
       if (!box) return;
       if (!forceReplan && box.innerHTML.trim() && THUMB_STUDIO_PLAN && THUMB_STUDIO_PLAN._key === ACTIVE_EP_DRAWER_KEY) {
         box.innerHTML = '';
+        return;
+      }
+      // If no Gemini API key is configured in Sheet, show the zero-cost Antigravity 1-click prompt flow cleanly
+      if (APP_STATE && !APP_STATE.hasGeminiKey) {
+        const promptTxt = buildAntigravityThumbPrompt(e);
+        THUMB_STUDIO_PLAN = { _key: ACTIVE_EP_DRAWER_KEY, antigravityOnly: true };
+        box.innerHTML = `
+          <div class="thumb-studio-box">
+            <div class="item-meta-row" style="margin-bottom:6px;">
+              <div style="font-weight:800;font-size:13.5px;color:#1E3A8A;">✨ Create A / B / C Thumbnails in Antigravity (₹0)</div>
+              <span class="badge badge-green" style="font-size:11px;padding:2px 8px;">EP01 Style Locked ✓</span>
+            </div>
+            <div class="muted" style="font-size:12px;margin-bottom:9px;">Copy this 1-line prompt and paste it into <b>any Antigravity chat</b>. Antigravity will generate Option A, B &amp; C in EP01's winning style and upload them straight to Drive — then they appear here automatically!</div>
+            <div style="background:#FFFFFF;border:1px solid #CBD5E1;border-radius:10px;padding:9px 11px;font-size:12px;color:var(--ink);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;line-height:1.45;user-select:all;">${esc(promptTxt)}</div>
+            <div class="row-actions" style="margin-top:9px;">
+              <button class="btn btn-primary btn-sm btn-flex" onclick="copyAntigravityThumbPrompt()">Copy Prompt for Antigravity</button>
+              ${e.folderUrl ? `<a class="btn btn-soft btn-sm" target="_blank" href="${esc(e.folderUrl)}">Open Drive Folder ↗</a>` : ''}
+            </div>
+          </div>
+        `;
         return;
       }
       box.innerHTML = `<div class="thumb-gen-progress spinning"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="2.4"><path d="M21 12a9 9 0 1 1-2.64-6.36"/></svg><span>Planning 3 EP01-style A / B / C thumbnail hooks for "${esc(e.topic)}"...</span></div>`;
