@@ -6,338 +6,437 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Light Media OS">
-  <meta name="theme-color" content="#0f2342">
+  <meta name="theme-color" content="#0B1528">
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
   <title>Company Workflow OS</title>
   <style>
     :root {
-      --navy: #0f2342;
-      --navy-soft: #1e3a5f;
-      --blue: #1d4ed8;
-      --bg: #eef2f7;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #d5dde8;
-      --green: #15803d;
-      --amber: #b45309;
-      --red: #b91c1c;
-      --fs-body: 16px;
+      --bg: #F3F5F9;
+      --surface: #FFFFFF;
+      --ink: #0F172A;
+      --ink-2: #334155;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --navy-1: #0B1528;
+      --navy-2: #162B4D;
+      --accent: #2563EB;
+      --green: #15803D;
+      --green-bg: #DCFCE7;
+      --amber: #B45309;
+      --amber-bg: #FEF3C7;
+      --red: #B91C1C;
+      --red-bg: #FEE2E2;
+      --fs-body: 15.5px;
       --fs-label: 14px;
-      --fs-small: 13px;
-      --fs-kpi: 20px;
-      --btn-h: 48px;
+      --fs-sm: 13px;
+      --btn-h: 46px;
+      --radius: 18px;
     }
     body.large-text {
       --fs-body: 19px;
       --fs-label: 17px;
-      --fs-small: 16px;
-      --fs-kpi: 24px;
+      --fs-sm: 15.5px;
       --btn-h: 54px;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
       font-size: var(--fs-body);
       line-height: 1.45;
       background: var(--bg);
-      color: var(--text);
+      color: var(--ink);
       padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
     }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: linear-gradient(135deg, #0f2342 0%, #17335e 100%);
-      color: #ffffff;
-      padding: calc(12px + env(safe-area-inset-top, 0px)) 14px 12px;
+    svg { display: inline-block; vertical-align: middle; flex-shrink: 0; }
+
+    /* EXECUTIVE HERO HEADER */
+    .hero {
+      background:
+        radial-gradient(circle at 88% 12%, rgba(56,189,248,0.22), transparent 44%),
+        radial-gradient(circle at 12% 88%, rgba(99,102,241,0.18), transparent 48%),
+        linear-gradient(145deg, var(--navy-1) 0%, var(--navy-2) 100%);
+      color: #FFFFFF;
+      padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 18px;
+      border-radius: 0 0 24px 24px;
+      box-shadow: 0 10px 28px rgba(11,21,40,0.18);
+    }
+    .hero-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      box-shadow: 0 3px 12px rgba(15,23,42,0.22);
+      gap: 10px;
+      max-width: 680px;
+      margin: 0 auto;
     }
-    .hdr-left { min-width: 0; }
-    header h1 {
-      margin: 0;
-      font-size: 18px;
+    .brand-wrap { min-width: 0; }
+    .brand-eyebrow {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #93C5FD;
+    }
+    .brand-title {
+      margin: 2px 0 0;
+      font-size: 21px;
       font-weight: 800;
-      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    header .sub {
-      font-size: 12.5px;
-      color: #cbd5e1;
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .hdr-actions { display: flex; gap: 6px; flex-shrink: 0; }
-    .btn-ghost {
-      background: rgba(255,255,255,0.16);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.26);
-      border-radius: 10px;
+    body.large-text .brand-title { font-size: 24px; }
+    .hero-btns { display: flex; gap: 7px; flex-shrink: 0; }
+    .pill-btn {
+      background: rgba(255,255,255,0.13);
+      color: #FFFFFF;
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 12px;
       min-height: 40px;
-      padding: 6px 11px;
+      padding: 0 12px;
       font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      outline: none;
+      backdrop-filter: blur(8px);
+    }
+    .pill-btn.active { background: #FACC15; color: #0F172A; border-color: #FACC15; }
+
+    /* GLASS STATUS STRIP INSIDE HERO */
+    .hero-strip {
+      max-width: 680px;
+      margin: 14px auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+    .stat-glass {
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 14px;
+      padding: 11px 8px;
+      text-align: center;
+      color: #FFFFFF;
+      cursor: pointer;
+      outline: none;
+      transition: transform .12s ease, background .15s ease;
+    }
+    .stat-glass:active { transform: scale(0.97); }
+    .stat-glass.alert { background: rgba(251,191,36,0.20); border-color: rgba(251,191,36,0.55); }
+    .stat-glass.urgent { background: rgba(248,113,113,0.22); border-color: rgba(248,113,113,0.6); }
+    .stat-num { font-size: 22px; font-weight: 800; line-height: 1.1; }
+    .stat-lbl { font-size: 12px; font-weight: 600; color: #E2E8F0; margin-top: 3px; }
+    body.large-text .stat-lbl { font-size: 14px; }
+
+    main { padding: 14px 14px 10px; max-width: 680px; margin: 0 auto; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 16px 2px 10px;
+    }
+    .sec-head:first-child { margin-top: 4px; }
+    .sec-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    body.large-text .sec-title { font-size: 15px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 10px rgba(15,23,42,0.035);
+    }
+    .card h2 { margin: 0 0 10px; font-size: 1.1em; font-weight: 800; color: var(--ink); }
+
+    /* 2x3 SLEEK BUSINESS TILES */
+    .biz-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+      margin-bottom: 14px;
+    }
+    .biz-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: 0 2px 10px rgba(15,23,42,0.04);
+      transition: transform .12s ease, box-shadow .15s ease;
+      outline: none;
+    }
+    .biz-tile:active { transform: scale(0.98); }
+    .biz-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+    .ico-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ic-yt { background: #FEE2E2; color: #DC2626; }
+    .ic-ig { background: #FCE7F3; color: #DB2777; }
+    .ic-resort { background: #CCFBF1; color: #0F766E; }
+    .ic-cloth { background: #FEF3C7; color: #B45309; }
+    .ic-oil { background: #ECFCCB; color: #4D7C0F; }
+    .ic-tech { background: #DBEAFE; color: #1D4ED8; }
+    .dot-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: var(--ink-2);
+    }
+    .dot { width: 7px; height: 7px; border-radius: 999px; background: #16A34A; }
+    .dot.amber { background: #D97706; }
+    .dot.blue { background: #2563EB; }
+    .biz-tile-title { font-weight: 800; font-size: 1.02em; color: var(--ink); line-height: 1.2; }
+    .biz-tile-metric { font-size: var(--fs-sm); color: var(--muted); line-height: 1.3; }
+    .biz-tile-foot {
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px solid #F1F5F9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* ALL-CLEAR BAR */
+    .ok-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      color: #166534;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-weight: 700;
+      font-size: var(--fs-label);
+      margin-bottom: 12px;
+    }
+
+    /* SEGMENTED CONTROL (Waiting on Me vs Team's Work) */
+    .seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #E2E8F0;
+      border-radius: 14px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+    .seg button {
+      border: none;
+      background: transparent;
+      border-radius: 11px;
+      min-height: 44px;
+      font-size: var(--fs-label);
+      font-weight: 800;
+      color: var(--ink-2);
+      cursor: pointer;
+      outline: none;
+    }
+    .seg button.active {
+      background: #FFFFFF;
+      color: var(--ink);
+      box-shadow: 0 2px 6px rgba(15,23,42,0.08);
+    }
+
+    /* SCROLLABLE FILTER CHIPS */
+    .chips-row {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .chips-row::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink-2);
+      border-radius: 999px;
+      padding: 7px 14px;
+      min-height: 38px;
+      font-size: var(--fs-sm);
       font-weight: 700;
       cursor: pointer;
       outline: none;
     }
-    .btn-ghost:focus-visible { box-shadow: 0 0 0 2px #facc15; }
-    .btn-ghost.active-toggle { background: #facc15; color: #0f172a; border-color: #facc15; }
+    .chip.active { background: var(--navy-1); color: #FFFFFF; border-color: var(--navy-1); }
 
-    main { padding: 14px; max-width: 680px; margin: 0 auto; }
-    .panel { display: none; }
-    .panel.active { display: block; }
-
-    .section-title {
-      font-size: var(--fs-small);
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #475569;
-      margin: 18px 2px 10px;
-    }
-    .section-title:first-child { margin-top: 2px; }
-
-    .card {
-      background: var(--card);
+    /* TASK / BILL / APPROVAL CARDS */
+    .item-card {
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 15px;
-      margin-bottom: 12px;
-      box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+      margin-bottom: 11px;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.035);
     }
-    .card h2 { margin: 0 0 10px; font-size: 1.08em; color: var(--navy); font-weight: 800; }
-
-    /* Top 3-tile Needs Attention Bar */
-    .attn-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 9px;
-      margin-bottom: 14px;
-    }
-    .attn-tile {
-      background: #ffffff;
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 8px;
-      text-align: center;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      box-shadow: 0 2px 6px rgba(15,23,42,0.04);
-    }
-    .attn-tile.has-items { border-color: #f59e0b; background: #fffbeb; }
-    .attn-tile.has-urgent { border-color: #ef4444; background: #fef2f2; }
-    .attn-num { font-size: 1.45em; font-weight: 900; color: var(--navy); line-height: 1.1; }
-    .attn-tile.has-urgent .attn-num { color: #b91c1c; }
-    .attn-tile.has-items .attn-num { color: #b45309; }
-    .attn-lbl { font-size: 12px; font-weight: 700; color: var(--muted); line-height: 1.2; }
-    body.large-text .attn-lbl { font-size: 14px; }
-
-    /* Business Division Cards */
-    .biz-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-left: 5px solid var(--navy);
-      border-radius: 14px;
-      padding: 14px 15px;
-      margin-bottom: 12px;
-      box-shadow: 0 2px 8px rgba(15,23,42,0.04);
-    }
-    .biz-card.accent-yt { border-left-color: #dc2626; }
-    .biz-card.accent-ig { border-left-color: #db2777; }
-    .biz-card.accent-resort { border-left-color: #0d9488; }
-    .biz-card.accent-brand { border-left-color: #d97706; }
-    .biz-card.accent-tech { border-left-color: #2563eb; }
-
-    .biz-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-    .biz-name { font-size: 1.08em; font-weight: 800; color: var(--navy); }
-    .biz-sub { font-size: var(--fs-small); color: var(--muted); margin-bottom: 10px; }
-
-    .sub-row {
-      padding: 10px 0;
-      border-top: 1px solid #e2e8f0;
-    }
-    .sub-row:first-of-type { border-top: 1px solid #e2e8f0; }
-    .sub-row-top {
+    .item-meta-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
     }
-    .sub-row-title { font-weight: 800; color: var(--text); font-size: 0.98em; }
-    .sub-row-meta { font-size: var(--fs-small); color: var(--muted); margin-top: 3px; }
-    .mini-actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
-    .chip-btn {
+    .badge {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      background: #f1f5f9;
-      color: var(--navy);
-      border: 1px solid #cbd5e1;
-      border-radius: 9px;
-      padding: 7px 12px;
-      min-height: 38px;
-      font-size: var(--fs-small);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: #EFF6FF;
+      color: #1E40AF;
+    }
+    body.large-text .badge { font-size: 14px; }
+    .badge-owner { background: #F1F5F9; color: #334155; }
+    .badge-warn { background: var(--amber-bg); color: var(--amber); }
+    .badge-urgent { background: var(--red-bg); color: var(--red); }
+    .badge-green { background: var(--green-bg); color: var(--green); }
+    .item-title { font-weight: 800; font-size: 1.05em; color: var(--ink); margin: 9px 0 5px; line-height: 1.3; }
+    .item-desc { font-size: var(--fs-sm); color: var(--muted); margin: 0 0 10px; }
+    .item-amount { font-weight: 900; font-size: 1.25em; color: var(--ink); }
+
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: var(--fs-sm);
       font-weight: 700;
       text-decoration: none;
-      cursor: pointer;
-    }
-    .chip-btn.has-badge { background: #eff6ff; border-color: #93c5fd; color: #1e3a8a; }
-
-    /* Compact Green All-Paid Pill */
-    .all-clear-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #f0fdf4;
-      border: 1px solid #86efac;
-      color: #166534;
-      border-radius: 12px;
-      padding: 11px 14px;
-      font-size: var(--fs-label);
-      font-weight: 700;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
-    .kpi { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 11px; }
-    .kpi .label { font-size: var(--fs-small); font-weight: 700; color: var(--muted); }
-    .kpi .val { font-size: var(--fs-kpi); font-weight: 800; color: var(--navy); margin-top: 3px; }
-    .bar-wrap { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 8px 0 6px; }
-    .bar-fill { height: 100%; background: linear-gradient(90deg, #0d9488, #2563eb); border-radius: 999px; transition: width .3s ease; }
-
-    .item-card {
-      background: #ffffff;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-    .item-title { font-weight: 800; font-size: 1.03em; margin: 7px 0 4px; color: var(--text); }
-    .item-amount { font-weight: 900; font-size: 1.2em; color: var(--navy); }
-
+    /* BUTTONS */
+    .row-actions { display: flex; gap: 9px; margin-top: 10px; flex-wrap: wrap; }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 7px;
       border: none;
-      border-radius: 11px;
+      border-radius: 12px;
       min-height: var(--btn-h);
       padding: 10px 16px;
-      font-size: var(--fs-body);
+      font-size: var(--fs-label);
       font-weight: 700;
       cursor: pointer;
       text-decoration: none;
-      line-height: 1.2;
       outline: none;
+      transition: opacity .12s ease;
     }
-    .btn-primary { background: var(--blue); color: #fff; width: 100%; }
-    .btn-navy { background: var(--navy); color: #fff; width: 100%; }
-    .btn-green { background: var(--green); color: #fff; }
-    .btn-amber { background: #fef3c7; color: #78350f; border: 1px solid #f59e0b; }
-    .btn-soft { background: #e2e8f0; color: var(--text); }
-    .btn-sm { min-height: 44px; padding: 9px 14px; font-size: var(--fs-label); flex: 1 1 auto; }
+    .btn:active { opacity: 0.85; }
+    .btn-full { width: 100%; }
+    .btn-flex { flex: 1 1 auto; }
+    .btn-navy { background: var(--navy-1); color: #FFFFFF; }
+    .btn-primary { background: var(--accent); color: #FFFFFF; }
+    .btn-green { background: var(--green); color: #FFFFFF; }
+    .btn-soft { background: #E2E8F0; color: var(--ink); }
+    .btn-danger-soft { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
+    .btn-amber-soft { background: #FFFBEB; color: #92400E; border: 1px solid #FDE68A; }
 
-    label { display: block; font-size: var(--fs-label); font-weight: 700; color: #334155; margin: 12px 0 5px; }
-    input, select, textarea {
+    /* KPI / MONEY */
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .kpi { background: #F8FAFC; border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
+    .kpi .lbl { font-size: var(--fs-sm); font-weight: 700; color: var(--muted); }
+    .kpi .val { font-size: 1.25em; font-weight: 800; color: var(--ink); margin-top: 3px; }
+    .bar-wrap { height: 9px; background: #E2E8F0; border-radius: 999px; overflow: hidden; margin: 8px 0; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, #0D9488, #2563EB); border-radius: 999px; }
+
+    /* FORM INPUTS */
+    label { display: block; font-size: var(--fs-label); font-weight: 700; color: var(--ink-2); margin: 12px 0 5px; }
+    input, select {
       width: 100%;
       min-height: 48px;
-      padding: 11px 12px;
-      border: 1.5px solid #94a3b8;
-      border-radius: 10px;
+      padding: 11px 13px;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 12px;
       font-size: var(--fs-body);
       font-family: inherit;
-      background: #fff;
-      color: var(--text);
+      background: #FFFFFF;
+      color: var(--ink);
     }
-    input:disabled, select:disabled { background: #f1f5f9; color: #475569; }
-    .row-actions { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
-
-    .badge {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
-      background: #dbeafe;
-      color: #1e3a8a;
-      white-space: nowrap;
-    }
-    body.large-text .badge { font-size: 14px; }
-    .badge-warn { background: #fef3c7; color: #78350f; }
-    .badge-urgent { background: #fee2e2; color: #991b1b; }
-    .badge-green { background: #dcfce7; color: #166534; }
-    .badge-gray { background: #e2e8f0; color: #334155; }
-
+    input:focus, select:focus { outline: none; border-color: var(--accent); }
+    input:disabled, select:disabled { background: #F1F5F9; color: var(--muted); }
     .upload-box {
       display: block;
-      border: 2.5px dashed #1d4ed8;
-      border-radius: 14px;
-      padding: 22px 14px;
+      border: 2px dashed #2563EB;
+      border-radius: 16px;
+      padding: 24px 16px;
       text-align: center;
-      background: #eff6ff;
+      background: #EFF6FF;
       cursor: pointer;
     }
     .upload-box input { display: none; }
     .helper-note {
-      background: #f8fafc;
-      border-left: 4px solid var(--blue);
+      background: #F8FAFC;
+      border-left: 4px solid var(--accent);
       padding: 10px 12px;
       border-radius: 8px;
-      font-size: var(--fs-small);
+      font-size: var(--fs-sm);
       color: var(--muted);
       margin-top: 8px;
     }
-    .toast {
-      position: fixed;
-      top: 74px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #0f172a;
-      color: #fff;
-      padding: 12px 18px;
-      border-radius: 12px;
-      font-size: var(--fs-body);
-      font-weight: 700;
-      z-index: 60;
-      display: none;
-      max-width: 92%;
-      text-align: center;
-      box-shadow: 0 8px 24px rgba(15,23,42,0.3);
-    }
+
+    /* BOTTOM NAVIGATION (Crisp SVG Icons) */
     nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: #ffffff;
-      border-top: 1.5px solid var(--border);
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       padding-bottom: env(safe-area-inset-bottom, 0px);
       z-index: 30;
-      box-shadow: 0 -2px 10px rgba(15,23,42,0.06);
     }
     nav button {
       position: relative;
@@ -345,7 +444,7 @@
       border: none;
       min-height: 64px;
       padding: 8px 4px 10px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--muted);
       cursor: pointer;
@@ -353,180 +452,286 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 4px;
       outline: none;
     }
-    body.large-text nav button { font-size: 15px; min-height: 70px; }
-    nav button.active { color: var(--blue); background: #eff6ff; }
-    nav button span.ico { font-size: 22px; line-height: 1; }
+    body.large-text nav button { font-size: 14.5px; min-height: 70px; }
+    nav button.active { color: var(--accent); }
     .nav-pill {
       position: absolute;
       top: 6px;
-      right: 12%;
-      background: #dc2626;
-      color: #fff;
+      right: 16%;
+      background: #DC2626;
+      color: #FFFFFF;
       font-size: 11px;
       font-weight: 800;
-      min-width: 20px;
-      height: 20px;
-      line-height: 20px;
-      padding: 0 6px;
+      min-width: 19px;
+      height: 19px;
+      line-height: 19px;
+      padding: 0 5px;
       border-radius: 999px;
       display: none;
     }
-    .modal-backdrop {
+
+    /* SLIDE-UP DRAWERS & CONFIRMATION MODAL */
+    .backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15,23,42,0.62);
+      background: rgba(15,23,42,0.58);
       z-index: 80;
       display: none;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
-      padding: 18px;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal-card {
-      background: #fff;
-      border-radius: 16px;
-      max-width: 440px;
+    .backdrop.center { align-items: center; padding: 18px; }
+    .backdrop.open { display: flex; }
+    .sheet {
+      background: #FFFFFF;
       width: 100%;
-      padding: 20px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      max-width: 640px;
+      max-height: 85vh;
+      overflow-y: auto;
+      border-radius: 24px 24px 0 0;
+      padding: 20px 18px calc(24px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -12px 40px rgba(15,23,42,0.25);
     }
-    .modal-card h3 { margin: 0 0 8px; font-size: 1.2em; color: var(--navy); }
-    .modal-card p { margin: 0 0 18px; color: var(--muted); font-size: var(--fs-body); }
-    details summary { cursor: pointer; font-weight: 800; color: var(--navy); font-size: 1.02em; padding: 4px 0; list-style: none; }
-    details summary::-webkit-details-marker { display: none; }
-    .muted { color: var(--muted); font-size: var(--fs-small); }
+    .modal-card {
+      background: #FFFFFF;
+      width: 100%;
+      max-width: 430px;
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(15,23,42,0.3);
+    }
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .sheet-head h3 { margin: 0; font-size: 1.2em; font-weight: 800; color: var(--ink); }
+    .close-x {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: none;
+      background: #F1F5F9;
+      color: var(--ink);
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .detail-row {
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+    }
+    .detail-row:first-child { border-top: none; padding-top: 0; }
+
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: var(--fs-label);
+      font-weight: 700;
+      z-index: 95;
+      display: none;
+      max-width: 92%;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(15,23,42,0.32);
+    }
+    .muted { color: var(--muted); font-size: var(--fs-sm); }
   </style>
   <script src="config.js"></script>
 </head>
 <body>
-  <header>
-    <div class="hdr-left">
-      <h1 id="hdr-title">⚡ Light Media OS</h1>
-      <div class="sub" id="hdr-sub">Connecting...</div>
+  <div class="toast" id="toast"></div>
+
+  <!-- HERO HEADER -->
+  <header class="hero">
+    <div class="hero-top">
+      <div class="brand-wrap">
+        <div class="brand-eyebrow" id="hdr-eyebrow">LIGHT MEDIA OS</div>
+        <h1 class="brand-title" id="hdr-title">Welcome back</h1>
+      </div>
+      <div class="hero-btns">
+        <button class="pill-btn" id="text-size-btn" onclick="toggleLargeText()" title="Larger text">A+</button>
+        <button class="pill-btn" id="sync-btn" onclick="refreshState()" title="Refresh">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        </button>
+      </div>
     </div>
-    <div class="hdr-actions">
-      <button class="btn-ghost" id="text-size-btn" onclick="toggleLargeText()" title="Make text larger">A+</button>
-      <button class="btn-ghost" id="sync-btn" onclick="refreshState()">↻ Refresh</button>
+    <div class="hero-strip" id="hero-strip" style="display:none;">
+      <button class="stat-glass" id="tile-decide" onclick="openTasksTab('decide')">
+        <div class="stat-num" id="s-decide">0</div>
+        <div class="stat-lbl">Needs Your OK</div>
+      </button>
+      <button class="stat-glass" id="tile-bills" onclick="scrollToBills()">
+        <div class="stat-num" id="s-bills">0</div>
+        <div class="stat-lbl">Bills to Pay</div>
+      </button>
+      <button class="stat-glass" id="tile-videos" onclick="switchTab('approve')">
+        <div class="stat-num" id="s-videos">0</div>
+        <div class="stat-lbl">Videos to OK</div>
+      </button>
     </div>
   </header>
 
-  <div class="toast" id="toast"></div>
-
-  <!-- FRIENDLY CONFIRMATION MODAL -->
-  <div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true">
+  <!-- CONFIRMATION MODAL -->
+  <div class="backdrop center" id="confirm-modal" role="dialog" aria-modal="true">
     <div class="modal-card">
-      <h3 id="cm-title">Please Confirm</h3>
-      <p id="cm-body"></p>
+      <h3 id="cm-title" style="margin:0 0 8px;font-size:1.18em;">Please Confirm</h3>
+      <p id="cm-body" class="muted" style="font-size:var(--fs-body);margin:0 0 18px;"></p>
       <div class="row-actions">
-        <button class="btn btn-soft btn-sm" onclick="closeConfirmModal(false)">Cancel</button>
-        <button class="btn btn-green btn-sm" id="cm-ok-btn" onclick="closeConfirmModal(true)">Yes, Continue</button>
+        <button class="btn btn-soft btn-flex" onclick="closeConfirmModal(false)">Cancel</button>
+        <button class="btn btn-green btn-flex" id="cm-ok-btn" onclick="closeConfirmModal(true)">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BUSINESS DETAIL DRAWER -->
+  <div class="backdrop" id="biz-drawer" onclick="if(event.target===this)closeDrawer('biz-drawer')">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 id="bd-title">Business</h3>
+        <button class="close-x" onclick="closeDrawer('biz-drawer')">×</button>
+      </div>
+      <div id="bd-body"></div>
+    </div>
+  </div>
+
+  <!-- NEW TASK DRAWER -->
+  <div class="backdrop" id="task-drawer" onclick="if(event.target===this)closeDrawer('task-drawer')">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3>Add a New Task</h3>
+        <button class="close-x" onclick="closeDrawer('task-drawer')">×</button>
+      </div>
+      <label for="t-project">Which Business?</label>
+      <select id="t-project"></select>
+      <label for="t-title">What needs to be done?</label>
+      <input type="text" id="t-title" placeholder="Write clearly in one line...">
+      <label for="t-assignee">Assign to (Who will do this?)</label>
+      <input type="text" id="t-assignee" list="team-roles-list" placeholder="e.g. Video Editor, Resort Manager, Boss">
+      <datalist id="team-roles-list">
+        <option value="Boss / Dr. D"></option>
+        <option value="CFO"></option>
+        <option value="Video Editor"></option>
+        <option value="AI Engineer"></option>
+        <option value="Resort Manager"></option>
+        <option value="Ops Team"></option>
+      </datalist>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div>
+          <label for="t-priority">Priority</label>
+          <select id="t-priority">
+            <option value="Medium">Normal</option>
+            <option value="High">Important</option>
+            <option value="Urgent">Urgent</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+        <div>
+          <label for="t-due">Due Date</label>
+          <input type="date" id="t-due">
+        </div>
+      </div>
+      <label id="t-confirm-wrap" style="display:flex;align-items:center;gap:10px;margin-top:14px;">
+        <input type="checkbox" id="t-confirm" checked style="width:22px;height:22px;min-height:22px;"> Send straight to Team's Work (no extra OK needed)
+      </label>
+      <div class="row-actions" style="margin-top:16px;">
+        <button class="btn btn-primary btn-full" onclick="submitQuickTask()">Save Task</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ASSIGN TASK DRAWER -->
+  <div class="backdrop center" id="assign-modal" onclick="if(event.target===this)closeDrawer('assign-modal')">
+    <div class="modal-card">
+      <h3 style="margin:0 0 8px;">Assign Task</h3>
+      <p id="assign-task-title" class="muted" style="margin:0 0 12px;"></p>
+      <label for="assign-input" style="margin-top:0;">Person or Role</label>
+      <input type="text" id="assign-input" list="team-roles-list" placeholder="e.g. Video Editor, Resort Manager">
+      <div class="row-actions" style="margin-top:16px;">
+        <button class="btn btn-soft btn-flex" onclick="closeDrawer('assign-modal')">Cancel</button>
+        <button class="btn btn-primary btn-flex" onclick="saveTaskAssign()">Save Owner</button>
       </div>
     </div>
   </div>
 
   <main>
-    <!-- LOCKED / ACTION RESULT VIEW -->
+    <!-- LOCKED / GATE SCREEN -->
     <section id="panel-gate" class="panel">
       <div class="card">
-        <h2 id="gate-title">🔒 Private Company App</h2>
-        <p id="gate-msg" class="muted" style="font-size:1em;line-height:1.5;">Loading...</p>
+        <h2 id="gate-title">Private Company App</h2>
+        <p id="gate-msg" class="muted" style="font-size:1em;">Loading...</p>
         <div id="gate-setup-wrap" style="display:none;margin-top:14px;">
           <label>Paste your personal Admin or Team Link</label>
           <input type="url" id="paste-link" placeholder="https://...?api=...&key=...">
           <div class="row-actions">
-            <button class="btn btn-primary" onclick="connectWithLink()">Connect App</button>
+            <button class="btn btn-primary btn-full" onclick="connectWithLink()">Connect App</button>
           </div>
         </div>
         <div id="gate-actions" class="row-actions" style="display:none;"></div>
       </div>
     </section>
 
-    <!-- EXECUTIVE HOME PANEL (Admin: CEO, CFO, Main Dev) -->
+    <!-- EXECUTIVE HOME PANEL (Admin only) -->
     <section id="panel-home" class="panel">
-      <div class="section-title">⚡ Needs Your Attention</div>
-      <div class="attn-grid">
-        <button class="attn-tile" id="tile-videos" onclick="switchTab('approve')">
-          <div class="attn-num" id="a-videos">0</div>
-          <div class="attn-lbl">Videos to OK</div>
-        </button>
-        <button class="attn-tile" id="tile-bills" onclick="scrollToBills()">
-          <div class="attn-num" id="a-bills">0</div>
-          <div class="attn-lbl">Bills to Pay</div>
-        </button>
-        <button class="attn-tile" id="tile-tasks" onclick="openProjectTasks('ALL')">
-          <div class="attn-num" id="a-tasks">0</div>
-          <div class="attn-lbl">Tasks Waiting</div>
-        </button>
+      <div class="sec-head">
+        <div class="sec-title">Your Businesses</div>
+        <span class="muted">Tap any card for details</span>
       </div>
+      <div class="biz-grid" id="biz-grid"></div>
 
-      <!-- COLLAPSIBLE BILLS SECTION (Expands only when bills need paying!) -->
       <div id="bills-home-wrap"></div>
 
-      <div class="section-title">🏢 Your Businesses at a Glance</div>
-      <div id="businesses-list"><div class="card"><p class="muted">Loading your businesses...</p></div></div>
-
-      <div class="section-title">💰 Money Summary</div>
+      <div class="sec-head">
+        <div class="sec-title">Finance Snapshot</div>
+      </div>
       <div class="card">
         <div class="kpi-grid">
           <div class="kpi">
-            <div class="label">Resort Budget</div>
-            <div class="val" id="k-resort-pct">—</div>
-            <div class="muted" id="k-resort-amt">—</div>
+            <div class="lbl">Resort Spend</div>
+            <div class="val" id="k-resort-amt">₹0</div>
+            <div class="muted" id="k-resort-sub">Awaiting Resort Sheet</div>
           </div>
           <div class="kpi">
-            <div class="label">Resort Left</div>
-            <div class="val" id="k-resort-rem">—</div>
-          </div>
-          <div class="kpi">
-            <div class="label">Company Spend</div>
-            <div class="val" id="k-comp">—</div>
-          </div>
-          <div class="kpi">
-            <div class="label">Bills to Pay</div>
-            <div class="val" id="k-unpaid">—</div>
+            <div class="lbl">Company Spend</div>
+            <div class="val" id="k-comp">₹0</div>
+            <div class="muted" id="k-unpaid-sub">0 bills waiting</div>
           </div>
         </div>
-        <div class="bar-wrap"><div class="bar-fill" id="k-bar" style="width:0%"></div></div>
         <div class="row-actions">
-          <button class="btn btn-soft btn-sm" onclick="switchTab('bill')">+ Add a Bill</button>
-          <a class="btn btn-navy btn-sm" id="open-sheet-btn" target="_blank" href="#">Open Google Sheet ↗</a>
+          <button class="btn btn-soft btn-flex" onclick="switchTab('bill')">+ Add Bill</button>
+          <a class="btn btn-navy btn-flex" id="open-sheet-btn" target="_blank" href="#">Google Sheet ↗</a>
         </div>
-      </div>
-
-      <div class="card">
-        <details>
-          <summary>📖 Simple 4-Step Guide (Tap to open)</summary>
-          <ol style="font-size:var(--fs-label);line-height:1.6;padding-left:20px;margin:10px 0 0;">
-            <li><b>Big text anytime:</b> Tap <b>A+</b> at the top right to enlarge all text and buttons.</li>
-            <li><b>Check any business:</b> Tap <b>Tasks</b> or <b>Drive</b> inside YouTube, Instagram, Resort, Spartan Legacy, or Light Media.</li>
-            <li><b>Paying bills:</b> Staff snap a photo under <b>Add Bill</b>. Unpaid bills pop up right at the top of Home for 1-tap <b>Mark Paid</b>.</li>
-            <li><b>Approving videos:</b> Tap <b>Approvals</b>, watch the draft, and tap <b>Approve</b>.</li>
-          </ol>
-        </details>
       </div>
     </section>
 
     <!-- ADD BILL PANEL -->
     <section id="panel-bill" class="panel">
       <div class="card">
-        <h2>📸 Add a Bill or Receipt</h2>
+        <h2>Add a Bill or Receipt</h2>
         <label class="upload-box" for="bill-file">
-          <div style="font-size:34px;">📷</div>
-          <div style="font-weight:800;font-size:1.05em;margin-top:6px;color:#1e3a8a;">Tap Here to Take Photo of Bill (or Pick PDF)</div>
-          <div class="muted" id="ocr-status-msg" style="margin-top:4px;">Saves safely to Company Drive &amp; reads details automatically</div>
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <div style="font-weight:800;font-size:1.03em;margin-top:8px;color:#1E3A8A;">Take Photo of Bill or Pick PDF</div>
+          <div class="muted" id="ocr-status-msg" style="margin-top:4px;">Saves to Drive &amp; fills details automatically</div>
           <input id="bill-file" type="file" accept="image/*,application/pdf" capture="environment" onchange="handleReceiptPicked(this)">
         </label>
         <div id="receipt-link-wrap" style="margin-top:10px;display:none;">
-          <a id="receipt-drive-link" target="_blank" href="#" class="badge badge-green">📄 View Uploaded Receipt Photo ↗</a>
+          <a id="receipt-drive-link" target="_blank" href="#" class="link-pill">View Uploaded Receipt ↗</a>
         </div>
 
         <label for="b-date">Bill Date</label>
         <input type="date" id="b-date">
 
-        <label for="b-project">Which Business / Project?</label>
+        <label for="b-project">Business / Project</label>
         <select id="b-project"></select>
 
         <label for="b-vendor">Shop / Vendor Name</label>
@@ -538,81 +743,70 @@
         <label for="b-status">Payment Status</label>
         <select id="b-status">
           <option value="To pay">To Pay (Send to Finance)</option>
-          <option value="Paid">Already Paid (Add to Expenses)</option>
+          <option value="Paid">Already Paid (Log Expense)</option>
           <option value="On hold">On Hold</option>
           <option value="Reimbursed">Reimbursed</option>
         </select>
         <div id="team-bill-note" class="helper-note" style="display:none;">
-          Your bill will be sent directly to Finance as <b>To Pay</b>.
+          Submitted bills go straight to Finance as <b>To Pay</b>.
         </div>
 
         <label for="b-addedby">Your Name</label>
         <input type="text" id="b-addedby" placeholder="e.g. Rahul / Site Manager">
 
         <label for="b-notes">Short Note (Optional)</label>
-        <input type="text" id="b-notes" placeholder="e.g. Cement bags or studio cables">
+        <input type="text" id="b-notes" placeholder="What was this for?">
 
-        <div class="row-actions">
-          <button class="btn btn-primary" id="save-bill-btn" onclick="submitBill()">💾 Save Bill</button>
+        <div class="row-actions" style="margin-top:16px;">
+          <button class="btn btn-primary btn-full" id="save-bill-btn" onclick="submitBill()">Save Bill</button>
         </div>
       </div>
     </section>
 
-    <!-- APPROVE PANEL (Admin only) -->
+    <!-- APPROVE VIDEOS PANEL (Admin only) -->
     <section id="panel-approve" class="panel">
-      <div class="card">
-        <h2>🎬 YouTube Videos Waiting For Approval</h2>
-        <div id="approvals-list"><p class="muted">Loading...</p></div>
+      <div class="sec-head">
+        <div class="sec-title">YouTube Scripts &amp; Videos Waiting</div>
       </div>
+      <div id="approvals-list"><div class="card"><p class="muted">Loading...</p></div></div>
     </section>
 
     <!-- TASKS PANEL -->
     <section id="panel-tasks" class="panel">
-      <div class="card">
-        <h2>📋 Open Tasks</h2>
-        <label for="t-filter" style="margin-top:4px;">Show tasks for:</label>
-        <select id="t-filter" onchange="onTaskFilterChange()"></select>
-        <div id="tasks-list" style="margin-top:12px;"><p class="muted">Loading...</p></div>
+      <div class="sec-head">
+        <div class="sec-title">Work Tracker</div>
+        <button class="btn btn-primary" style="min-height:38px;padding:6px 14px;border-radius:10px;font-size:13.5px;" onclick="openTaskDrawer()">+ New Task</button>
       </div>
 
-      <div class="card">
-        <details>
-          <summary>➕ Add a New Task (Tap to open)</summary>
-          <label for="t-project">Which Business / Project?</label>
-          <select id="t-project"></select>
-          <label for="t-title">What needs to be done?</label>
-          <input type="text" id="t-title" placeholder="Write the task in plain words...">
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-            <div>
-              <label for="t-priority">Urgency</label>
-              <select id="t-priority">
-                <option value="Medium">Normal</option>
-                <option value="High">Important</option>
-                <option value="Urgent">Urgent</option>
-                <option value="Low">Low</option>
-              </select>
-            </div>
-            <div>
-              <label for="t-due">Due Date</label>
-              <input type="date" id="t-due">
-            </div>
-          </div>
-          <label id="t-confirm-wrap" style="display:flex;align-items:center;gap:10px;margin-top:14px;">
-            <input type="checkbox" id="t-confirm" checked style="width:24px;height:24px;min-height:24px;"> Confirm right away (adds to Calendar)
-          </label>
-          <div class="row-actions">
-            <button class="btn btn-primary" onclick="submitQuickTask()">➕ Save Task</button>
-          </div>
-        </details>
+      <div class="seg" id="tasks-seg">
+        <button id="seg-decide" class="active" onclick="setTaskView('decide')">Needs My OK (<span id="cnt-decide">0</span>)</button>
+        <button id="seg-team" onclick="setTaskView('team')">Team's Work (<span id="cnt-team">0</span>)</button>
       </div>
+
+      <div class="chips-row" id="task-filter-chips"></div>
+      <div id="tasks-list"><div class="card"><p class="muted">Loading...</p></div></div>
     </section>
   </main>
 
   <nav id="bottom-nav" style="display:none;">
-    <button id="nav-home" class="active" onclick="switchTab('home')"><span class="ico">🏠</span>Home</button>
-    <button id="nav-bill" onclick="switchTab('bill')"><span class="ico">📸</span>Add Bill</button>
-    <button id="nav-approve" onclick="switchTab('approve')"><span class="ico">✅</span>Approvals<span class="nav-pill" id="nav-approve-badge"></span></button>
-    <button id="nav-tasks" onclick="switchTab('tasks')"><span class="ico">📋</span>Tasks<span class="nav-pill" id="nav-tasks-badge"></span></button>
+    <button id="nav-home" class="active" onclick="switchTab('home')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Home</span>
+    </button>
+    <button id="nav-bill" onclick="switchTab('bill')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+      <span>Add Bill</span>
+    </button>
+    <button id="nav-approve" onclick="switchTab('approve')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+      <span>Videos</span>
+      <span class="nav-pill" id="nav-approve-badge"></span>
+    </button>
+    <button id="nav-tasks" onclick="switchTab('tasks')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>Tasks</span>
+      <span class="nav-pill" id="nav-tasks-badge"></span>
+    </button>
   </nav>
 
   <script>
@@ -621,16 +815,23 @@
     let UPLOADED_RECEIPT_URL = '';
     let ROLE_INITIALIZED = false;
     let PENDING_CONFIRM_RESOLVE = null;
+    let TASK_VIEW = 'decide'; // 'decide' | 'team'
+    let TASK_FILTER = 'ALL';
+    let ASSIGN_ROW_NUM = 0;
+
+    function getGreeting() {
+      const h = new Date().getHours();
+      const greet = h < 12 ? 'Good morning' : (h < 17 ? 'Good afternoon' : 'Good evening');
+      const d = new Date().toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
+      return { greet, d };
+    }
 
     function applySavedTextSize() {
       try {
         const isLarge = localStorage.getItem('cwo_large_text') === '1';
         document.body.classList.toggle('large-text', isLarge);
         const btn = document.getElementById('text-size-btn');
-        if (btn) {
-          btn.classList.toggle('active-toggle', isLarge);
-          btn.textContent = isLarge ? 'A−' : 'A+';
-        }
+        if (btn) { btn.classList.toggle('active', isLarge); btn.textContent = isLarge ? 'A−' : 'A+'; }
       } catch (e) {}
     }
 
@@ -639,12 +840,12 @@
       document.body.classList.toggle('large-text', next);
       try { localStorage.setItem('cwo_large_text', next ? '1' : '0'); } catch (e) {}
       const btn = document.getElementById('text-size-btn');
-      if (btn) {
-        btn.classList.toggle('active-toggle', next);
-        btn.textContent = next ? 'A−' : 'A+';
-      }
+      if (btn) { btn.classList.toggle('active', next); btn.textContent = next ? 'A−' : 'A+'; }
       showToast(next ? 'Larger text ON' : 'Normal text size');
     }
+
+    function closeDrawer(id) { document.getElementById(id).classList.remove('open'); }
+    function openTaskDrawer() { document.getElementById('task-drawer').classList.add('open'); }
 
     function askConfirm(title, body, okLabel, okClass) {
       return new Promise(resolve => {
@@ -652,8 +853,8 @@
         document.getElementById('cm-title').textContent = title;
         document.getElementById('cm-body').textContent = body;
         const okBtn = document.getElementById('cm-ok-btn');
-        okBtn.textContent = okLabel || 'Yes, Continue';
-        okBtn.className = 'btn btn-sm ' + (okClass || 'btn-green');
+        okBtn.textContent = okLabel || 'Confirm';
+        okBtn.className = 'btn btn-flex ' + (okClass || 'btn-green');
         document.getElementById('confirm-modal').classList.add('open');
       });
     }
@@ -670,41 +871,18 @@
       el.textContent = msg;
       el.style.display = 'block';
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3600);
+      window.__toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3400);
     }
 
-    function fmtINR(n) {
-      return '₹' + Math.round(Number(n || 0)).toLocaleString('en-IN');
-    }
-
+    function fmtINR(n) { return '₹' + Math.round(Number(n || 0)).toLocaleString('en-IN'); }
     function fmtCompact(n) {
       const num = Number(n || 0);
       if (num >= 1000000) return (num / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
       if (num >= 1000) return (num / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
       return String(Math.round(num));
     }
-
-    function esc(s) {
-      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    }
-
-    function statusBadgeClass(st) {
-      const s = String(st || '').toLowerCase();
-      if (s.includes('track') || s.includes('active') || s.includes('live') || s.includes('approved')) return 'badge-green';
-      if (s.includes('review') || s.includes('progress') || s.includes('test')) return 'badge-warn';
-      if (s.includes('block') || s.includes('urgent')) return 'badge-urgent';
-      return 'badge-gray';
-    }
-
-    function friendlyGateTitle(gate) {
-      return gate === 1 ? 'Script Check' : 'Final Video Check';
-    }
-
-    function friendlyStatus(st) {
-      if (st === 'Private Draft Ready') return 'Ready for Your Approval';
-      if (st === 'In Review') return 'Waiting for Review';
-      return st || '';
-    }
+    function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+    function friendlyGate(g) { return g === 1 ? 'Script / Topic Check' : 'Final Video Check'; }
 
     function switchTab(name) {
       ['gate', 'home', 'bill', 'approve', 'tasks'].forEach(t => {
@@ -715,15 +893,23 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function openProjectTasks(projectId) {
-      const filterEl = document.getElementById('t-filter');
-      if (filterEl) {
-        filterEl.value = projectId || 'ALL';
-        if (!filterEl.value) filterEl.value = 'ALL';
-        try { localStorage.setItem('cwo_task_filter', filterEl.value); } catch (e) {}
-      }
-      renderTasksList();
+    function openTasksTab(viewMode, filterId) {
+      if (viewMode) TASK_VIEW = viewMode;
+      if (filterId !== undefined) TASK_FILTER = filterId;
+      closeDrawer('biz-drawer');
+      renderTasks();
       switchTab('tasks');
+    }
+
+    function setTaskView(mode) {
+      TASK_VIEW = mode;
+      renderTasks();
+    }
+
+    function setTaskFilter(pid) {
+      TASK_FILTER = pid;
+      try { localStorage.setItem('cwo_task_filter', pid); } catch (e) {}
+      renderTasks();
     }
 
     function scrollToBills() {
@@ -731,7 +917,6 @@
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
-    // Zero-cookie CORS-safe POST to Apps Script JSON API
     async function callApi(op, payload = {}) {
       const res = await fetch(SESSION.apiUrl, {
         method: 'POST',
@@ -743,30 +928,20 @@
       });
       const text = await res.text();
       let json;
-      try {
-        json = JSON.parse(text);
-      } catch (e) {
-        throw new Error('Could not reach the Sheet backend. Make sure Apps Script is deployed as "Anyone".');
-      }
-      if (!json.ok) {
-        throw new Error(json.error || 'Request failed');
-      }
+      try { json = JSON.parse(text); } catch (e) { throw new Error('Could not reach Sheet backend. Deploy Apps Script as "Anyone".'); }
+      if (!json.ok) throw new Error(json.error || 'Request failed');
       return json.data;
     }
 
     function showGateScreen(title, msg, showSetup, actionsHtml) {
       document.getElementById('bottom-nav').style.display = 'none';
+      document.getElementById('hero-strip').style.display = 'none';
       document.getElementById('sync-btn').style.display = 'none';
       document.getElementById('gate-title').textContent = title;
       document.getElementById('gate-msg').textContent = msg;
       document.getElementById('gate-setup-wrap').style.display = showSetup ? 'block' : 'none';
       const actEl = document.getElementById('gate-actions');
-      if (actionsHtml) {
-        actEl.innerHTML = actionsHtml;
-        actEl.style.display = 'flex';
-      } else {
-        actEl.style.display = 'none';
-      }
+      if (actionsHtml) { actEl.innerHTML = actionsHtml; actEl.style.display = 'flex'; } else { actEl.style.display = 'none'; }
       switchTab('gate');
     }
 
@@ -777,262 +952,268 @@
         const u = new URL(raw);
         const api = u.searchParams.get('api') || (u.pathname.endsWith('/exec') ? raw.split('?')[0] : '');
         const key = u.searchParams.get('key') || '';
-        if (!api || !key) {
-          showToast('Please paste the full Admin or Team link from your Sheet');
-          return;
-        }
+        if (!api || !key) { showToast('Paste the full Admin or Team link from your Sheet'); return; }
         window.location.href = window.location.pathname + '?api=' + encodeURIComponent(api) + '&key=' + encodeURIComponent(key);
-      } catch (e) {
-        showToast('Please paste a valid https:// link');
-      }
+      } catch (e) { showToast('Paste a valid https:// link'); }
     }
 
     function applyRoleUI(role) {
       if (ROLE_INITIALIZED) return;
       ROLE_INITIALIZED = true;
       const isAdmin = role === 'admin';
+      const { greet, d } = getGreeting();
       document.getElementById('bottom-nav').style.display = 'grid';
-      document.getElementById('sync-btn').style.display = 'inline-block';
-      document.getElementById('hdr-title').textContent = isAdmin
-        ? '👑 Light Media OS'
-        : '👥 Light Media Team';
+      document.getElementById('sync-btn').style.display = 'inline-flex';
+      document.getElementById('hdr-eyebrow').textContent = (isAdmin ? 'LIGHT MEDIA OS • ' : 'TEAM PORTAL • ') + d.toUpperCase();
+      document.getElementById('hdr-title').textContent = isAdmin ? greet : 'Light Media Team';
 
       if (!isAdmin) {
+        document.getElementById('hero-strip').style.display = 'none';
         document.getElementById('nav-home').style.display = 'none';
         document.getElementById('nav-approve').style.display = 'none';
         document.getElementById('panel-home').style.display = 'none';
         document.getElementById('panel-approve').style.display = 'none';
+        document.getElementById('tasks-seg').style.display = 'none';
         document.getElementById('bottom-nav').style.gridTemplateColumns = 'repeat(2, 1fr)';
+        TASK_VIEW = 'team';
 
         const statusEl = document.getElementById('b-status');
         statusEl.value = 'To pay';
         statusEl.disabled = true;
         document.getElementById('team-bill-note').style.display = 'block';
-
         document.getElementById('t-confirm-wrap').style.display = 'none';
         document.getElementById('t-confirm').checked = false;
         switchTab('bill');
       } else {
+        document.getElementById('hero-strip').style.display = 'grid';
         switchTab('home');
       }
 
       try {
         const savedName = localStorage.getItem('cwo_staff_name');
-        if (savedName && !document.getElementById('b-addedby').value) {
-          document.getElementById('b-addedby').value = savedName;
-        }
+        if (savedName && !document.getElementById('b-addedby').value) document.getElementById('b-addedby').value = savedName;
+        const savedFilter = localStorage.getItem('cwo_task_filter');
+        if (savedFilter) TASK_FILTER = savedFilter;
       } catch (e) {}
     }
 
     async function refreshState() {
-      document.getElementById('hdr-sub').textContent = 'Refreshing...';
       try {
         const state = await callApi('getState');
         renderState(state);
       } catch (err) {
-        document.getElementById('hdr-sub').textContent = 'Connection error';
-        if (/Unauthorized/i.test(err.message)) {
-          showGateScreen('🔒 Access Denied', err.message, true, '');
-        } else {
-          showToast('Could not refresh: ' + err.message);
-        }
+        if (/Unauthorized/i.test(err.message)) showGateScreen('Access Denied', err.message, true, '');
+        else showToast('Refresh failed: ' + err.message);
       }
     }
 
     function setNavBadge(id, count) {
       const el = document.getElementById(id);
       if (!el) return;
-      if (count > 0) {
-        el.textContent = count > 99 ? '99+' : String(count);
-        el.style.display = 'inline-block';
-      } else {
-        el.style.display = 'none';
-      }
+      el.style.display = count > 0 ? 'inline-block' : 'none';
+      el.textContent = count > 99 ? '99+' : String(count);
     }
 
-    function renderBusinesses(state) {
-      const wrap = document.getElementById('businesses-list');
+    function renderBizGrid(state) {
+      const grid = document.getElementById('biz-grid');
       const allProj = state.projectsOverview || [];
-      const byId = {};
-      allProj.forEach(p => { byId[p.id] = p; });
+      const byId = {}; allProj.forEach(p => { byId[p.id] = p; });
       const yt = state.ytSummary || { channels: [], totalSubs: 0, totalViews28: 0, totalEpisodes: 0 };
-      const brands = state.brandsSummary || [];
-      const techs = state.techSummary || [];
       const f = state.finance || {};
+      const resortLinked = Boolean(f.resortExternalLinked) || Number(f.resortSpent || 0) > 0 || Number(f.resortBudget || 0) > 0;
+      const ytTasks = ['PRJ-001', 'PRJ-003', 'PRJ-004', 'PRJ-005'].reduce((s, id) => s + ((byId[id] && byId[id].openTasks) || 0), 0);
+      const lmTasks = ['PRJ-011', 'PRJ-009', 'PRJ-010'].reduce((s, id) => s + ((byId[id] && byId[id].openTasks) || 0), 0);
+      const igProj = byId['PRJ-012'];
+      const resProj = byId['PRJ-006'];
+      const clProj = byId['PRJ-007'];
+      const oilProj = byId['PRJ-008'];
 
-      const projActions = (p, labelPrefix) => {
+      const tiles = [
+        {
+          key: 'youtube', title: 'YouTube', iconClass: 'ic-yt',
+          svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="6" width="20" height="12" rx="4"/><polygon points="10 9.5 15 12 10 14.5 10 9.5" fill="currentColor" stroke="none"/></svg>',
+          dot: '', status: '4 Active',
+          metric: fmtCompact(yt.totalSubs) + ' subs · ' + fmtCompact(yt.totalViews28) + ' views (28d)',
+          foot: ytTasks > 0 ? ytTasks + ' open task' + (ytTasks > 1 ? 's' : '') : 'View channels'
+        },
+        {
+          key: 'instagram', title: 'Instagram', iconClass: 'ic-ig',
+          svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+          dot: '', status: 'Active',
+          metric: 'Reels across Dr. D, Spartan & Light Media',
+          foot: (igProj && igProj.openTasks) ? igProj.openTasks + ' open' : 'Open details'
+        },
+        {
+          key: 'resort', title: 'Resort', iconClass: 'ic-resort',
+          svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>',
+          dot: resortLinked ? '' : 'amber', status: resortLinked ? 'Synced' : 'Sheet Pending',
+          metric: resortLinked ? (fmtINR(f.resortSpent) + ' spent · ' + f.resortUtilPct + '%') : 'Awaiting live Resort Sheet link',
+          foot: (resProj && resProj.openTasks) ? resProj.openTasks + ' open task' : 'Open Resort'
+        },
+        {
+          key: 'spartan', title: 'Spartan Legacy', iconClass: 'ic-cloth',
+          svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>',
+          dot: '', status: 'Clothing',
+          metric: 'Apparel styles & supplier tracking',
+          foot: (clProj && clProj.openTasks) ? clProj.openTasks + ' open' : 'Open brand'
+        },
+        {
+          key: 'oil', title: 'Oil Brand', iconClass: 'ic-oil',
+          svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>',
+          dot: '', status: 'Brand',
+          metric: 'Batches, packaging & lab tracking',
+          foot: (oilProj && oilProj.openTasks) ? oilProj.openTasks + ' open' : 'Open brand'
+        },
+        {
+          key: 'lightmedia', title: 'Light Media', iconClass: 'ic-tech',
+          svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>',
+          dot: 'blue', status: 'Web & Tech',
+          metric: 'Website, Palmistry App & Crypto Bot',
+          foot: lmTasks > 0 ? lmTasks + ' open' : 'View projects'
+        }
+      ];
+
+      grid.innerHTML = tiles.map(t => `
+        <button class="biz-tile" onclick="openBizDrawer('${t.key}')">
+          <div class="biz-tile-top">
+            <span class="ico-badge ${t.iconClass}">${t.svg}</span>
+            <span class="dot-pill"><span class="dot ${t.dot}"></span>${esc(t.status)}</span>
+          </div>
+          <div>
+            <div class="biz-tile-title">${esc(t.title)}</div>
+            <div class="biz-tile-metric">${esc(t.metric)}</div>
+          </div>
+          <div class="biz-tile-foot"><span>${esc(t.foot)}</span><span>›</span></div>
+        </button>
+      `).join('');
+    }
+
+    function openBizDrawer(key) {
+      if (!APP_STATE) return;
+      const allProj = APP_STATE.projectsOverview || [];
+      const byId = {}; allProj.forEach(p => { byId[p.id] = p; });
+      const yt = APP_STATE.ytSummary || { channels: [] };
+      const f = APP_STATE.finance || {};
+      const titleEl = document.getElementById('bd-title');
+      const bodyEl = document.getElementById('bd-body');
+
+      const projBlock = (p, extra) => {
         if (!p) return '';
-        const tCount = p.openTasks || 0;
         return `
-          <div class="mini-actions">
-            <button class="chip-btn ${tCount > 0 ? 'has-badge' : ''}" onclick="openProjectTasks('${esc(p.id)}')">📋 ${labelPrefix ? esc(labelPrefix) + ' ' : ''}Tasks (${tCount})</button>
-            ${p.driveUrl ? `<a class="chip-btn" target="_blank" href="${esc(p.driveUrl)}">📁 Drive</a>` : ''}
+          <div class="detail-row">
+            <div class="item-meta-row">
+              <div style="font-weight:800;font-size:1.03em;">${esc(p.name)}</div>
+              <span class="badge badge-green">${esc(p.status)}</span>
+            </div>
+            <div class="muted" style="margin:5px 0 8px;">${esc(extra || p.focus || 'Ready for live updates')}</div>
+            <div class="row-actions" style="margin-top:6px;">
+              <button class="btn btn-soft btn-flex" onclick="openTasksTab('team', '${esc(p.id)}')">Tasks (${p.openTasks || 0})</button>
+              ${p.driveUrl ? `<a class="btn btn-navy btn-flex" target="_blank" href="${esc(p.driveUrl)}">Open Drive ↗</a>` : ''}
+            </div>
           </div>
         `;
       };
 
-      const cards = [];
-
-      // 1. YOUTUBE CHANNELS (4 Active)
-      const ytRowsHtml = (yt.channels || []).map(ch => {
-        const p = byId[ch.projectId];
-        return `
-          <div class="sub-row">
-            <div class="sub-row-top">
-              <div class="sub-row-title">${esc(ch.label)} <span class="muted">(${esc(ch.handle)})</span></div>
-              <span class="badge badge-green">${fmtCompact(ch.subs)} subs</span>
-            </div>
-            <div class="sub-row-meta">${fmtCompact(ch.views28)} views (28d) • ${ch.activeEpisodes} episode(s)${p && p.focus ? ' • ' + esc(p.focus) : ''}</div>
-            ${projActions(p, '')}
-          </div>
-        `;
-      }).join('');
-
-      cards.push(`
-        <div class="biz-card accent-yt">
-          <div class="biz-head">
-            <div class="biz-name">🎬 YouTube Channels</div>
-            <span class="badge badge-green">${(yt.channels || []).length || 4} Active</span>
-          </div>
-          <div class="biz-sub">${fmtCompact(yt.totalSubs)} active subs • ${fmtCompact(yt.totalViews28)} views (28d) • ${yt.totalEpisodes} active episodes</div>
-          ${ytRowsHtml || '<p class="muted">YouTube stats sync daily at 6:00 AM IST.</p>'}
-        </div>
-      `);
-
-      // 2. INSTAGRAM & REELS
-      const igProj = byId['PRJ-012'] || allProj.find(p => /insta/i.test(p.name));
-      cards.push(`
-        <div class="biz-card accent-ig">
-          <div class="biz-head">
-            <div class="biz-name">📸 Instagram &amp; Reels</div>
-            <span class="badge ${statusBadgeClass(igProj ? igProj.status : 'Active')}">${esc(igProj ? igProj.status : 'Active')}</span>
-          </div>
-          <div class="biz-sub">${esc(igProj && igProj.focus ? igProj.focus : 'Short-form Reels across Dr. D Podcast, Spartan Legacy & Light Media')}</div>
-          ${igProj ? projActions(igProj, 'Instagram') : '<div class="mini-actions"><button class="chip-btn" onclick="openProjectTasks(\'ALL\')">📋 View All Media Tasks</button></div>'}
-        </div>
-      `);
-
-      // 3. RESORT
-      const resortProj = byId['PRJ-006'];
-      const resortPct = Number(f.resortUtilPct || 0);
-      cards.push(`
-        <div class="biz-card accent-resort">
-          <div class="biz-head">
-            <div class="biz-name">🏝️ Resort</div>
-            <span class="badge ${statusBadgeClass(resortProj ? resortProj.status : 'On Track')}">${esc(resortProj ? resortProj.status : 'On Track')}</span>
-          </div>
-          <div class="biz-sub">${esc(resortProj && resortProj.focus ? resortProj.focus : 'Construction & permitting progress')}</div>
-          <div style="display:flex;justify-content:space-between;font-size:var(--fs-small);font-weight:700;color:var(--navy);">
-            <span>Budget Used: ${resortPct}%</span>
-            <span>Left: ${fmtINR(f.resortRemaining)}</span>
-          </div>
-          <div class="bar-wrap"><div class="bar-fill" style="width:${Math.min(100, resortPct)}%"></div></div>
-          ${projActions(resortProj, 'Resort')}
-        </div>
-      `);
-
-      // 4. SPARTAN LEGACY (CLOTHING) & OIL BRAND
-      const clothProj = byId['PRJ-007'];
-      const oilProj = byId['PRJ-008'];
-      const findBrand = (re) => brands.find(b => re.test(b.brand));
-      const clothSum = findBrand(/spartan|cloth/i);
-      const oilSum = findBrand(/oil/i);
-
-      cards.push(`
-        <div class="biz-card accent-brand">
-          <div class="biz-head">
-            <div class="biz-name">👕 Spartan Legacy &amp; Brands</div>
-            <span class="badge badge-warn">2 Brands</span>
-          </div>
-          <div class="sub-row">
-            <div class="sub-row-top">
-              <div class="sub-row-title">👕 Spartan Legacy (Clothing)</div>
-              <span class="badge ${statusBadgeClass(clothProj ? clothProj.status : 'In Progress')}">${esc(clothProj ? clothProj.status : 'In Progress')}</span>
-            </div>
-            <div class="sub-row-meta">${clothSum ? clothSum.items + ' items (' + clothSum.approved + ' approved' + (clothSum.inReview ? ', ' + clothSum.inReview + ' in review' : '') + ') • ' + esc(clothSum.nextAction) : esc(clothProj ? clothProj.focus : '')}</div>
-            ${projActions(clothProj, 'Spartan Legacy')}
-          </div>
-          <div class="sub-row">
-            <div class="sub-row-top">
-              <div class="sub-row-title">🧴 Oil Brand</div>
-              <span class="badge ${statusBadgeClass(oilProj ? oilProj.status : 'Needs Review')}">${esc(oilProj ? oilProj.status : 'Needs Review')}</span>
-            </div>
-            <div class="sub-row-meta">${oilSum ? oilSum.items + ' item(s) (' + oilSum.approved + ' approved) • ' + esc(oilSum.nextAction) : esc(oilProj ? oilProj.focus : '')}</div>
-            ${projActions(oilProj, 'Oil Brand')}
-          </div>
-        </div>
-      `);
-
-      // 5. LIGHT MEDIA & TECH
-      const lmIds = ['PRJ-011', 'PRJ-009', 'PRJ-010'];
-      const lmRowsHtml = lmIds.map(pid => {
-        const p = byId[pid];
-        if (!p) return '';
-        const tSum = techs.find(t => t.project.toLowerCase() === p.name.toLowerCase());
-        return `
-          <div class="sub-row">
-            <div class="sub-row-top">
-              <div class="sub-row-title">${esc(p.name)}</div>
-              <span class="badge ${statusBadgeClass(p.status)}">${esc(p.status)}</span>
-            </div>
-            <div class="sub-row-meta">${tSum ? tSum.total + ' milestone(s) • ' + esc(tSum.topFeature) : esc(p.focus || '')}</div>
-            ${projActions(p, '')}
-          </div>
-        `;
-      }).join('');
-
-      cards.push(`
-        <div class="biz-card accent-tech">
-          <div class="biz-head">
-            <div class="biz-name">💻 Light Media &amp; Tech</div>
-            <span class="badge">3 Projects</span>
-          </div>
-          <div class="biz-sub">Website, Palmistry App &amp; Crypto Bot milestones</div>
-          ${lmRowsHtml}
-        </div>
-      `);
-
-      wrap.innerHTML = cards.join('');
+      if (key === 'youtube') {
+        titleEl.textContent = 'YouTube Channels (4 Active)';
+        bodyEl.innerHTML = (yt.channels || []).map(ch => {
+          const p = byId[ch.projectId];
+          const extra = fmtCompact(ch.subs) + ' subscribers · ' + fmtCompact(ch.views28) + ' views (28d) · ' + ch.activeEpisodes + ' episode(s)' + (p && p.focus ? ' — ' + p.focus : '');
+          return projBlock(p || { id: ch.projectId, name: ch.label + ' (' + ch.handle + ')', status: 'Active', openTasks: 0 }, extra);
+        }).join('');
+      } else if (key === 'instagram') {
+        titleEl.textContent = 'Instagram & Reels';
+        bodyEl.innerHTML = projBlock(byId['PRJ-012'] || { id: 'PRJ-012', name: 'Instagram & Reels', status: 'Active', focus: 'Reels across Dr. D, Spartan Legacy & Light Media', openTasks: 0 });
+      } else if (key === 'resort') {
+        titleEl.textContent = 'Resort Operations';
+        const linked = Boolean(f.resortExternalLinked) || Number(f.resortSpent || 0) > 0;
+        const budgetHtml = linked
+          ? `<div class="kpi-grid"><div class="kpi"><div class="lbl">Spent</div><div class="val">${fmtINR(f.resortSpent)}</div></div><div class="kpi"><div class="lbl">Remaining</div><div class="val">${fmtINR(f.resortRemaining)}</div></div></div><div class="bar-wrap"><div class="bar-fill" style="width:${Math.min(100, Number(f.resortUtilPct || 0))}%"></div></div>`
+          : `<div class="helper-note" style="margin-bottom:12px;">No external Resort Google Sheet connected yet. Once the Resort team shares their sheet link, plug it into <b>Workflow OS → Connect External Resort Google Sheet</b> and live numbers will sync here automatically.</div>`;
+        bodyEl.innerHTML = budgetHtml + projBlock(byId['PRJ-006']);
+      } else if (key === 'spartan') {
+        titleEl.textContent = 'Spartan Legacy (Clothing)';
+        bodyEl.innerHTML = projBlock(byId['PRJ-007']);
+      } else if (key === 'oil') {
+        titleEl.textContent = 'Oil Brand';
+        bodyEl.innerHTML = projBlock(byId['PRJ-008']);
+      } else {
+        titleEl.textContent = 'Light Media & Tech';
+        bodyEl.innerHTML = ['PRJ-011', 'PRJ-009', 'PRJ-010'].map(id => projBlock(byId[id])).join('');
+      }
+      document.getElementById('biz-drawer').classList.add('open');
     }
 
-    function renderTasksList() {
+    function openAssignModal(rowNum, title, currentAssignee) {
+      ASSIGN_ROW_NUM = rowNum;
+      document.getElementById('assign-task-title').textContent = title || '';
+      document.getElementById('assign-input').value = currentAssignee || '';
+      document.getElementById('assign-modal').classList.add('open');
+    }
+
+    async function saveTaskAssign() {
+      const who = document.getElementById('assign-input').value.trim();
+      closeDrawer('assign-modal');
+      try {
+        await callApi('taskAction', { rowNum: ASSIGN_ROW_NUM, action: 'assign', assignee: who });
+        showToast(who ? 'Assigned to ' + who : 'Cleared assignee');
+        await refreshState();
+      } catch (err) { showToast('Error: ' + err.message); }
+    }
+
+    function renderTasks() {
       if (!APP_STATE) return;
       const role = APP_STATE.role || 'team';
-      const filterVal = document.getElementById('t-filter').value || 'ALL';
-      const allTasks = APP_STATE.tasks || [];
-      const filtered = filterVal === 'ALL'
-        ? allTasks
-        : allTasks.filter(t => t.projectId === filterVal || t.projectName === filterVal);
+      const all = APP_STATE.tasks || [];
+      const decideTasks = all.filter(t => t.confirmation === 'Needs confirmation');
+      const teamTasks = all.filter(t => t.confirmation !== 'Needs confirmation');
 
-      const tList = document.getElementById('tasks-list');
-      if (filtered.length === 0) {
-        tList.innerHTML = '<p class="muted" style="font-size:1em;">All clear — no open tasks in this view! ✅</p>';
+      document.getElementById('cnt-decide').textContent = String(decideTasks.length);
+      document.getElementById('cnt-team').textContent = String(teamTasks.length);
+      document.getElementById('seg-decide').classList.toggle('active', TASK_VIEW === 'decide');
+      document.getElementById('seg-team').classList.toggle('active', TASK_VIEW === 'team');
+
+      // Render crisp horizontal business filter chips
+      const chipsWrap = document.getElementById('task-filter-chips');
+      const projects = APP_STATE.projects || [];
+      const activeIds = new Set(all.map(t => t.projectId));
+      const shownProjs = projects.filter(p => activeIds.has(p.id) || p.id === TASK_FILTER);
+      chipsWrap.innerHTML = `<button class="chip ${TASK_FILTER === 'ALL' ? 'active' : ''}" onclick="setTaskFilter('ALL')">All</button>` +
+        shownProjs.map(p => `<button class="chip ${TASK_FILTER === p.id ? 'active' : ''}" onclick="setTaskFilter('${esc(p.id)}')">${esc(p.name.replace(' Channel', ''))}</button>`).join('');
+
+      const pool = (role === 'admin' && TASK_VIEW === 'decide') ? decideTasks : (role === 'admin' ? teamTasks : all);
+      const list = TASK_FILTER === 'ALL' ? pool : pool.filter(t => t.projectId === TASK_FILTER);
+
+      const container = document.getElementById('tasks-list');
+      if (list.length === 0) {
+        container.innerHTML = `<div class="ok-bar"><span>${TASK_VIEW === 'decide' ? 'Nothing waiting on your decision right now!' : 'No open tasks in this view!'}</span><span>✓</span></div>`;
         return;
       }
 
-      tList.innerHTML = filtered.slice(0, 35).map(t => `
+      container.innerHTML = list.map(t => `
         <div class="item-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
-            <span class="badge">${esc(t.projectName)}</span>
-            <span class="muted">${esc(t.priority === 'Medium' ? 'Normal' : t.priority)}${t.dueDate ? ' • Due ' + esc(t.dueDate) : ''}</span>
+          <div class="item-meta-row">
+            <span class="badge">${esc(t.projectName.replace(' Channel', ''))}</span>
+            ${t.assignee ? `<span class="badge badge-owner">Owner: ${esc(t.assignee)}</span>` : '<span class="badge badge-warn">Unassigned</span>'}
           </div>
           <div class="item-title">${esc(t.title)}</div>
-          ${t.blocker ? `<div class="muted" style="margin-bottom:4px;">Note: ${esc(t.blocker)}</div>` : ''}
-          ${t.confirmation === 'Needs confirmation' ? `<div class="badge badge-warn" style="margin-top:4px;">Needs Boss OK</div>` : ''}
+          ${t.blocker ? `<p class="item-desc">${esc(t.blocker)}</p>` : ''}
+          ${t.dueDate ? `<div class="muted" style="margin-bottom:8px;">Target date: <b>${esc(t.dueDate)}</b></div>` : ''}
+          ${t.sourceUrl ? `<div><a class="link-pill" target="_blank" href="${esc(t.sourceUrl)}">Open Folder / File ↗</a></div>` : ''}
           <div class="row-actions">
             ${(role === 'admin' && t.confirmation === 'Needs confirmation')
-              ? `<button class="btn btn-primary btn-sm" onclick="taskAction(${t.rowNum}, 'confirm', '${esc(t.title)}')">👍 Boss OK</button>`
-              : ''}
-            <button class="btn btn-green btn-sm" onclick="taskAction(${t.rowNum}, 'done', '${esc(t.title)}')">✔ Mark Finished</button>
+              ? `
+                <button class="btn btn-green btn-flex" onclick="taskAction(${t.rowNum}, 'confirm', '${esc(t.title)}')">Approve</button>
+                <button class="btn btn-danger-soft btn-flex" onclick="taskAction(${t.rowNum}, 'dismiss', '${esc(t.title)}')">Dismiss</button>
+              `
+              : `
+                <button class="btn btn-green btn-flex" onclick="taskAction(${t.rowNum}, 'done', '${esc(t.title)}')">Mark Done</button>
+                ${role === 'admin' ? `<button class="btn btn-soft" onclick="openAssignModal(${t.rowNum}, '${esc(t.title)}', '${esc(t.assignee || '')}')">Assign</button>` : ''}
+              `
+            }
           </div>
         </div>
       `).join('');
-    }
-
-    function onTaskFilterChange() {
-      const val = document.getElementById('t-filter').value;
-      try { localStorage.setItem('cwo_task_filter', val); } catch (e) {}
-      renderTasksList();
     }
 
     function renderState(state) {
@@ -1040,139 +1221,118 @@
       const role = state.role || 'team';
       applyRoleUI(role);
 
-      setNavBadge('nav-approve-badge', role === 'admin' ? (state.approvals || []).length : 0);
-      setNavBadge('nav-tasks-badge', (state.tasks || []).length);
+      const decideCount = (state.tasks || []).filter(t => t.confirmation === 'Needs confirmation').length;
+      const vidCount = (state.approvals || []).length;
+      const billCount = (state.unpaidBills || []).length;
+
+      // Smart default: if Admin has nothing in "Needs My OK" but has Team work, show Team's Work automatically on first load
+      if (role === 'admin' && decideCount === 0 && TASK_VIEW === 'decide' && !window.__taskViewTouched) {
+        TASK_VIEW = 'team';
+      }
+
+      setNavBadge('nav-approve-badge', role === 'admin' ? vidCount : 0);
+      setNavBadge('nav-tasks-badge', role === 'admin' ? decideCount : (state.tasks || []).length);
 
       if (role === 'admin' && state.finance) {
         const f = state.finance;
-        const nVid = (state.approvals || []).length;
-        const nBills = (state.unpaidBills || []).length;
-        const nNeedOk = state.needsConfirmCount || 0;
+        document.getElementById('s-decide').textContent = String(decideCount);
+        document.getElementById('s-bills').textContent = String(billCount);
+        document.getElementById('s-videos').textContent = String(vidCount);
+        document.getElementById('tile-decide').className = 'stat-glass' + (decideCount > 0 ? ' alert' : '');
+        document.getElementById('tile-bills').className = 'stat-glass' + (billCount > 0 ? ' urgent' : '');
+        document.getElementById('tile-videos').className = 'stat-glass' + (vidCount > 0 ? ' urgent' : '');
 
-        document.getElementById('hdr-sub').textContent =
-          'Admin • ' + (nVid + nBills + nNeedOk > 0 ? (nVid + nBills + nNeedOk) + ' item(s) need attention' : 'All caught up today');
-
-        document.getElementById('a-videos').textContent = String(nVid);
-        document.getElementById('a-bills').textContent = String(nBills);
-        document.getElementById('a-tasks').textContent = String(nNeedOk);
-        document.getElementById('tile-videos').className = 'attn-tile' + (nVid > 0 ? ' has-urgent' : '');
-        document.getElementById('tile-bills').className = 'attn-tile' + (nBills > 0 ? ' has-urgent' : '');
-        document.getElementById('tile-tasks').className = 'attn-tile' + (nNeedOk > 0 ? ' has-items' : '');
-
-        document.getElementById('k-resort-pct').textContent = f.resortUtilPct + '%';
-        document.getElementById('k-resort-amt').textContent = fmtINR(f.resortSpent) + ' of ' + fmtINR(f.resortBudget);
-        document.getElementById('k-resort-rem').textContent = fmtINR(f.resortRemaining);
-        document.getElementById('k-comp').textContent = fmtINR(f.companySpent);
-        document.getElementById('k-unpaid').textContent = f.unpaidBillsCount + ' • ' + fmtINR(f.unpaidBillsTotal);
-        document.getElementById('k-bar').style.width = Math.min(100, f.resortUtilPct) + '%';
-        document.getElementById('open-sheet-btn').href = state.spreadsheetUrl;
+        renderBizGrid(state);
 
         const billsWrap = document.getElementById('bills-home-wrap');
         const bills = state.unpaidBills || [];
         if (bills.length === 0) {
-          billsWrap.innerHTML = `<div class="all-clear-bar"><span>🧾 Bills: All paid — nothing waiting!</span><span>✅</span></div>`;
+          billsWrap.innerHTML = `<div class="ok-bar"><span>Bills: All clear — nothing waiting to be paid</span><span>✓</span></div>`;
         } else {
           billsWrap.innerHTML = `
-            <div class="card">
-              <h2>🧾 Bills Waiting to Be Paid (${bills.length})</h2>
-              ${bills.map((b, idx) => `
-                <div class="item-card">
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
-                    <span class="badge ${b.paymentStatus === 'On hold' ? 'badge-warn' : 'badge-urgent'}">${esc(b.project)} • ${esc(b.paymentStatus)}</span>
-                    <span class="muted">${esc(b.date || '')}</span>
-                  </div>
-                  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:8px;">
-                    <div class="item-title" style="margin:0;">${esc(b.vendor)}</div>
-                    <div class="item-amount">${fmtINR(b.amount)}</div>
-                  </div>
-                  <div class="muted" style="margin-top:4px;">${b.addedBy ? 'Added by ' + esc(b.addedBy) : ''}${b.notes ? (b.addedBy ? ' • ' : '') + esc(b.notes) : ''}</div>
-                  <div class="row-actions">
-                    ${b.receiptUrl ? `<a class="btn btn-soft btn-sm" target="_blank" href="${esc(b.receiptUrl)}">📄 View Receipt</a>` : ''}
-                    <button class="btn btn-green btn-sm" onclick="payBill(${idx}, 'Paid')">✅ Mark Paid</button>
-                    ${b.paymentStatus !== 'On hold' ? `<button class="btn btn-amber btn-sm" onclick="payBill(${idx}, 'On hold')">⏸ Hold</button>` : ''}
-                  </div>
+            <div class="sec-head"><div class="sec-title">Bills Waiting to Be Paid (${bills.length})</div></div>
+            ${bills.map((b, idx) => `
+              <div class="item-card">
+                <div class="item-meta-row">
+                  <span class="badge ${b.paymentStatus === 'On hold' ? 'badge-warn' : 'badge-urgent'}">${esc(b.project)} · ${esc(b.paymentStatus)}</span>
+                  <span class="muted">${esc(b.date || '')}</span>
                 </div>
-              `).join('')}
-            </div>
+                <div class="item-meta-row" style="margin-top:8px;">
+                  <div class="item-title" style="margin:0;">${esc(b.vendor)}</div>
+                  <div class="item-amount">${fmtINR(b.amount)}</div>
+                </div>
+                <div class="muted" style="margin-top:4px;">${b.addedBy ? 'Added by ' + esc(b.addedBy) : ''}${b.notes ? ' · ' + esc(b.notes) : ''}</div>
+                <div class="row-actions">
+                  ${b.receiptUrl ? `<a class="btn btn-soft btn-flex" target="_blank" href="${esc(b.receiptUrl)}">View Receipt</a>` : ''}
+                  <button class="btn btn-green btn-flex" onclick="payBill(${idx}, 'Paid')">Mark Paid</button>
+                </div>
+              </div>
+            `).join('')}
           `;
         }
 
-        renderBusinesses(state);
-      } else {
-        document.getElementById('hdr-sub').textContent =
-          'Team Mode • ' + (state.tasks || []).length + ' open task(s)';
+        const resortLinked = Boolean(f.resortExternalLinked) || Number(f.resortSpent || 0) > 0 || Number(f.resortBudget || 0) > 0;
+        document.getElementById('k-resort-amt').textContent = resortLinked ? fmtINR(f.resortSpent) : 'Pending';
+        document.getElementById('k-resort-sub').textContent = resortLinked ? (f.resortUtilPct + '% of ' + fmtINR(f.resortBudget)) : 'Waiting for Resort Sheet';
+        document.getElementById('k-comp').textContent = fmtINR(f.companySpent);
+        document.getElementById('k-unpaid-sub').textContent = f.unpaidBillsCount + ' bill(s) to pay';
+        document.getElementById('open-sheet-btn').href = state.spreadsheetUrl;
       }
 
       document.getElementById('ocr-status-msg').textContent = state.hasGeminiKey
-        ? 'Auto-Read Bill Ready ✅ — take a photo and we fill the details for you'
-        : 'Saves safely to Company Drive (fill in the bill details below)';
+        ? 'Auto-Read Ready — take a photo and we fill the form for you'
+        : 'Saves photo safely to Company Drive';
 
       const bProj = document.getElementById('b-project');
-      let savedBillProj = bProj.value;
-      try { if (!savedBillProj) savedBillProj = localStorage.getItem('cwo_bill_project') || ''; } catch (e) {}
+      let savedBP = bProj.value;
+      try { if (!savedBP) savedBP = localStorage.getItem('cwo_bill_project') || ''; } catch (e) {}
       bProj.innerHTML = state.billProjects.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
-      if (savedBillProj && state.billProjects.indexOf(savedBillProj) !== -1) bProj.value = savedBillProj;
+      if (savedBP && state.billProjects.indexOf(savedBP) !== -1) bProj.value = savedBP;
 
       const tProj = document.getElementById('t-project');
       const prevT = tProj.value;
       tProj.innerHTML = state.projects.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
       if (prevT) tProj.value = prevT;
 
-      const tFilter = document.getElementById('t-filter');
-      let savedFilter = tFilter.value;
-      try { if (!savedFilter) savedFilter = localStorage.getItem('cwo_task_filter') || 'ALL'; } catch (e) {}
-      tFilter.innerHTML = '<option value="ALL">All Businesses (' + (state.tasks || []).length + ')</option>' +
-        state.projects.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
-      tFilter.value = savedFilter || 'ALL';
-      if (!tFilter.value) tFilter.value = 'ALL';
-
-      if (!document.getElementById('b-date').value) {
-        document.getElementById('b-date').value = new Date().toISOString().slice(0, 10);
-      }
+      if (!document.getElementById('b-date').value) document.getElementById('b-date').value = new Date().toISOString().slice(0, 10);
 
       if (role === 'admin') {
         const appList = document.getElementById('approvals-list');
         if (state.approvals.length === 0) {
-          appList.innerHTML = '<p class="muted" style="font-size:1em;">All clear — no YouTube scripts or videos waiting for approval. ✅</p>';
+          appList.innerHTML = '<div class="ok-bar"><span>All clear — no YouTube videos waiting for approval</span><span>✓</span></div>';
         } else {
           appList.innerHTML = state.approvals.map((a, idx) => `
             <div class="item-card">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
-                <span class="badge ${a.gate === 2 ? 'badge-urgent' : 'badge-warn'}">${esc(friendlyGateTitle(a.gate))}</span>
-                <span class="muted">Release: ${esc(a.targetDate)}</span>
+              <div class="item-meta-row">
+                <span class="badge ${a.gate === 2 ? 'badge-urgent' : 'badge-warn'}">${esc(friendlyGate(a.gate))}</span>
+                <span class="muted">Target: ${esc(a.targetDate)}</span>
               </div>
               <div class="item-title">${esc(a.channel)} — ${esc(a.topic)}</div>
-              <div class="muted">${esc(friendlyStatus(a.status))}</div>
-              <div class="row-actions">
-                ${a.videoLink ? `<a class="btn btn-soft btn-sm" target="_blank" href="${esc(a.videoLink)}">▶ Watch Video Draft</a>` : ''}
-                ${a.folderUrl ? `<a class="btn btn-soft btn-sm" target="_blank" href="${esc(a.folderUrl)}">📁 Open Drive Folder</a>` : ''}
+              <div class="row-actions" style="margin-top:8px;">
+                ${a.videoLink ? `<a class="btn btn-soft btn-flex" target="_blank" href="${esc(a.videoLink)}">Watch Draft ↗</a>` : ''}
+                ${a.folderUrl ? `<a class="btn btn-soft btn-flex" target="_blank" href="${esc(a.folderUrl)}">Open Drive ↗</a>` : ''}
               </div>
-              <input type="text" id="fb-${idx}" placeholder="Write a quick note for the editor (optional)..." style="margin-top:10px;">
+              <input type="text" id="fb-${idx}" placeholder="Quick note for the editor (optional)..." style="margin-top:10px;">
               <div class="row-actions">
-                <button class="btn btn-green btn-sm" onclick="decideGate(${idx}, 'Approved')">✅ Approve</button>
-                <button class="btn btn-amber btn-sm" onclick="decideGate(${idx}, 'Changes Requested')">✏️ Ask for Changes</button>
+                <button class="btn btn-green btn-flex" onclick="decideGate(${idx}, 'Approved')">Approve</button>
+                <button class="btn btn-amber-soft btn-flex" onclick="decideGate(${idx}, 'Changes Requested')">Request Changes</button>
               </div>
             </div>
           `).join('');
         }
       }
 
-      renderTasksList();
+      renderTasks();
     }
 
     function handleReceiptPicked(input) {
       const file = input.files && input.files[0];
       if (!file) return;
-      document.getElementById('ocr-status-msg').textContent = 'Saving photo & reading bill... please wait';
-
+      document.getElementById('ocr-status-msg').textContent = 'Saving photo & reading bill...';
       const reader = new FileReader();
       reader.onload = async function (ev) {
         try {
-          const res = await callApi('processReceipt', {
-            base64Data: ev.target.result,
-            mimeType: file.type || 'image/jpeg',
-            fileName: file.name
-          });
+          const res = await callApi('processReceipt', { base64Data: ev.target.result, mimeType: file.type || 'image/jpeg', fileName: file.name });
           UPLOADED_RECEIPT_URL = res.receiptUrl || '';
           if (UPLOADED_RECEIPT_URL) {
             document.getElementById('receipt-drive-link').href = UPLOADED_RECEIPT_URL;
@@ -1184,12 +1344,10 @@
           if (ex.vendor) document.getElementById('b-vendor').value = ex.vendor;
           if (ex.amount !== '' && ex.amount !== undefined) document.getElementById('b-amount').value = ex.amount;
           if (ex.notes) document.getElementById('b-notes').value = ex.notes;
-          document.getElementById('ocr-status-msg').textContent = res.ocrSkipped
-            ? 'Photo saved to Drive ✅ Please fill in the details below.'
-            : 'Bill read automatically ✅ Check the numbers and tap Save Bill.';
-          showToast(res.ocrSkipped ? 'Photo saved to Drive ✅' : 'Bill details filled in ✅');
+          document.getElementById('ocr-status-msg').textContent = res.ocrSkipped ? 'Photo saved to Drive. Fill details below.' : 'Bill read automatically! Review and tap Save.';
+          showToast(res.ocrSkipped ? 'Photo saved to Drive' : 'Bill details filled in');
         } catch (err) {
-          document.getElementById('ocr-status-msg').textContent = 'Could not upload photo: ' + err.message;
+          document.getElementById('ocr-status-msg').textContent = 'Upload failed: ' + err.message;
           showToast('Upload failed: ' + err.message);
         }
       };
@@ -1199,30 +1357,18 @@
     async function submitBill() {
       const vendor = document.getElementById('b-vendor').value.trim();
       const amount = document.getElementById('b-amount').value;
-      if (!vendor || !amount || Number(amount) <= 0) {
-        showToast('Please enter the Shop / Vendor name and Amount');
-        return;
-      }
+      if (!vendor || !amount || Number(amount) <= 0) { showToast('Enter Shop Name and Amount'); return; }
       const addedBy = document.getElementById('b-addedby').value.trim();
       const proj = document.getElementById('b-project').value;
-      try {
-        if (addedBy) localStorage.setItem('cwo_staff_name', addedBy);
-        if (proj) localStorage.setItem('cwo_bill_project', proj);
-      } catch (e) {}
+      try { if (addedBy) localStorage.setItem('cwo_staff_name', addedBy); if (proj) localStorage.setItem('cwo_bill_project', proj); } catch (e) {}
 
       const btn = document.getElementById('save-bill-btn');
-      btn.disabled = true;
-      btn.textContent = 'Saving Bill...';
-
+      btn.disabled = true; btn.textContent = 'Saving...';
       try {
         const res = await callApi('saveBill', {
-          date: document.getElementById('b-date').value,
-          project: proj,
-          vendor: vendor,
-          amount: Number(amount),
-          receiptUrl: UPLOADED_RECEIPT_URL,
-          paymentStatus: document.getElementById('b-status').value,
-          addedBy: addedBy,
+          date: document.getElementById('b-date').value, project: proj, vendor: vendor,
+          amount: Number(amount), receiptUrl: UPLOADED_RECEIPT_URL,
+          paymentStatus: document.getElementById('b-status').value, addedBy: addedBy,
           notes: document.getElementById('b-notes').value.trim()
         });
         document.getElementById('b-vendor').value = '';
@@ -1230,116 +1376,75 @@
         document.getElementById('b-notes').value = '';
         document.getElementById('receipt-link-wrap').style.display = 'none';
         UPLOADED_RECEIPT_URL = '';
-        showToast(res.synced ? 'Bill saved & added to Expenses ✅' : 'Bill sent to Finance ✅');
+        showToast(res.synced ? 'Bill saved & added to Expenses' : 'Bill sent to Finance');
         await refreshState();
-      } catch (err) {
-        showToast('Save failed: ' + err.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = '💾 Save Bill';
-      }
+      } catch (err) { showToast('Save failed: ' + err.message); }
+      finally { btn.disabled = false; btn.textContent = 'Save Bill'; }
     }
 
     async function payBill(idx, newStatus) {
       const b = (APP_STATE.unpaidBills || [])[idx];
       if (!b) return;
-      const isPaid = newStatus === 'Paid';
-      const ok = await askConfirm(
-        isPaid ? 'Mark This Bill as Paid?' : 'Put Bill On Hold?',
-        isPaid
-          ? 'Mark ' + fmtINR(b.amount) + ' to "' + b.vendor + '" (' + b.project + ') as PAID? This automatically updates your Expense Sheet.'
-          : 'Put ' + fmtINR(b.amount) + ' to "' + b.vendor + '" On Hold for now?',
-        isPaid ? 'Yes, Mark Paid' : 'Yes, Put On Hold',
-        isPaid ? 'btn-green' : 'btn-amber'
-      );
+      const ok = await askConfirm('Mark Bill as Paid?', 'Mark ' + fmtINR(b.amount) + ' to "' + b.vendor + '" as PAID? This automatically updates your Expense Sheet.', 'Yes, Mark Paid', 'btn-green');
       if (!ok) return;
-
       try {
         await callApi('markBillPaid', { rowNum: b.rowNum, status: newStatus });
-        showToast(isPaid ? 'Marked Paid & updated Expenses ✅' : 'Bill put On Hold');
+        showToast('Marked Paid & updated Expenses');
         await refreshState();
-      } catch (err) {
-        showToast('Error: ' + err.message);
-      }
+      } catch (err) { showToast('Error: ' + err.message); }
     }
 
     async function decideGate(idx, decision) {
       const a = APP_STATE.approvals[idx];
       const feedback = document.getElementById('fb-' + idx).value.trim();
-      const isApprove = decision === 'Approved';
-      const title = isApprove
-        ? 'Approve ' + friendlyGateTitle(a.gate) + '?'
-        : 'Ask for Changes?';
-      const detail = isApprove
-        ? 'Approve "' + a.topic + '" (' + a.channel + ')?' + (a.gate === 2 ? ' If a YouTube draft link and release date are set, it will auto-schedule on YouTube.' : '')
-        : 'Send "' + a.topic + '" back to the team for changes?' + (feedback ? ' Note: "' + feedback + '"' : ' (Tip: you can cancel and add a short note first.)');
-
+      const isApp = decision === 'Approved';
       const ok = await askConfirm(
-        title,
-        detail,
-        isApprove ? 'Yes, Approve' : 'Yes, Request Changes',
-        isApprove ? 'btn-green' : 'btn-amber'
+        isApp ? 'Approve ' + friendlyGate(a.gate) + '?' : 'Request Changes?',
+        a.channel + ' — "' + a.topic + '"' + (isApp && a.gate === 2 ? '. If a YouTube draft link & date are set, it auto-schedules on YouTube.' : ''),
+        isApp ? 'Yes, Approve' : 'Send Feedback',
+        isApp ? 'btn-green' : 'btn-amber-soft'
       );
       if (!ok) return;
-
       try {
-        const res = await callApi('gateDecision', {
-          tab: a.tab,
-          rowNum: a.rowNum,
-          gate: a.gate,
-          decision: decision,
-          feedback: feedback
-        });
-        showToast(res.ytScheduled
-          ? 'Approved & scheduled on YouTube (' + res.ytPublishAt + ') ✅'
-          : (isApprove ? 'Approved: ' : 'Sent for changes: ') + res.topic);
+        const res = await callApi('gateDecision', { tab: a.tab, rowNum: a.rowNum, gate: a.gate, decision: decision, feedback: feedback });
+        showToast(res.ytScheduled ? 'Approved & scheduled on YouTube!' : (isApp ? 'Approved!' : 'Feedback sent to editor'));
         await refreshState();
-      } catch (err) {
-        showToast('Error: ' + err.message);
-      }
+      } catch (err) { showToast('Error: ' + err.message); }
     }
 
     async function submitQuickTask() {
       const title = document.getElementById('t-title').value.trim();
-      if (!title) {
-        showToast('Please write what needs to be done');
-        return;
-      }
+      if (!title) { showToast('Write what needs to be done'); return; }
       try {
-        const res = await callApi('addTask', {
+        await callApi('addTask', {
           projectId: document.getElementById('t-project').value,
           title: title,
+          assignee: document.getElementById('t-assignee').value.trim(),
           priority: document.getElementById('t-priority').value,
           dueDate: document.getElementById('t-due').value,
           confirmNow: document.getElementById('t-confirm').checked
         });
         document.getElementById('t-title').value = '';
-        showToast(res.created ? 'Task added ✅' : 'Task is already on the list');
+        closeDrawer('task-drawer');
+        showToast('Task added');
         await refreshState();
-      } catch (err) {
-        showToast('Error: ' + err.message);
-      }
+      } catch (err) { showToast('Error: ' + err.message); }
     }
 
     async function taskAction(rowNum, action, title) {
-      const isDone = action === 'done';
-      const ok = await askConfirm(
-        isDone ? 'Mark Task as Finished?' : 'Confirm This Task?',
-        isDone
-          ? 'Mark "' + (title || 'this task') + '" as completely finished?'
-          : 'Approve and confirm "' + (title || 'this task') + '"?',
-        isDone ? 'Yes, Finished' : 'Yes, Confirm',
-        isDone ? 'btn-green' : 'btn-primary'
-      );
+      window.__taskViewTouched = true;
+      const cfg = action === 'done'
+        ? { t: 'Mark Task Done?', b: 'Mark "' + title + '" as completed?', ok: 'Yes, Done', cls: 'btn-green', msg: 'Task marked Done' }
+        : action === 'dismiss'
+        ? { t: 'Dismiss This Task?', b: 'Remove "' + title + '" from the open list?', ok: 'Yes, Dismiss', cls: 'btn-danger-soft', msg: 'Task dismissed' }
+        : { t: 'Approve Task?', b: 'Approve "' + title + '" and move it into Team\'s Work?', ok: 'Yes, Approve', cls: 'btn-green', msg: 'Approved & moved to Team\'s Work' };
+      const ok = await askConfirm(cfg.t, cfg.b, cfg.ok, cfg.cls);
       if (!ok) return;
-
       try {
         await callApi('taskAction', { rowNum: rowNum, action: action });
-        showToast(isDone ? 'Task marked Finished ✅' : 'Task Confirmed ✅');
+        showToast(cfg.msg);
         await refreshState();
-      } catch (err) {
-        showToast('Error: ' + err.message);
-      }
+      } catch (err) { showToast('Error: ' + err.message); }
     }
 
     async function boot() {
@@ -1351,58 +1456,27 @@
       const action = params.get('action') || '';
       const token = params.get('token') || '';
 
-      let storedApi = '';
-      let storedKey = '';
-      try {
-        storedApi = localStorage.getItem('cwo_api_url') || '';
-        storedKey = localStorage.getItem('cwo_access_key') || '';
-      } catch (e) {}
+      let storedApi = '', storedKey = '';
+      try { storedApi = localStorage.getItem('cwo_api_url') || ''; storedKey = localStorage.getItem('cwo_access_key') || ''; } catch (e) {}
 
       SESSION.apiUrl = (paramApi || defaultApi || storedApi).trim();
       SESSION.key = (paramKey || token || storedKey).trim();
-
-      if (paramApi) {
-        try { localStorage.setItem('cwo_api_url', SESSION.apiUrl); } catch (e) {}
-      }
-      if (paramKey) {
-        try { localStorage.setItem('cwo_access_key', SESSION.key); } catch (e) {}
-      }
+      if (paramApi) try { localStorage.setItem('cwo_api_url', SESSION.apiUrl); } catch (e) {}
+      if (paramKey) try { localStorage.setItem('cwo_access_key', SESSION.key); } catch (e) {}
 
       if ((action === 'approve' || action === 'changes') && SESSION.apiUrl && token) {
-        document.getElementById('hdr-sub').textContent = 'Updating approval...';
         try {
-          const res = await callApi('gateDecision', {
-            tab: params.get('tab') || '',
-            rowNum: parseInt(params.get('row') || '0', 10),
-            gate: parseInt(params.get('gate') || '0', 10),
-            decision: action === 'approve' ? 'Approved' : 'Changes Requested',
-            feedback: params.get('note') || ''
-          });
+          const res = await callApi('gateDecision', { tab: params.get('tab') || '', rowNum: parseInt(params.get('row') || '0', 10), gate: parseInt(params.get('gate') || '0', 10), decision: action === 'approve' ? 'Approved' : 'Changes Requested', feedback: params.get('note') || '' });
           const dashUrl = window.location.pathname + '?api=' + encodeURIComponent(SESSION.apiUrl) + '&key=' + encodeURIComponent(token);
-          showGateScreen(
-            (res.decision === 'Approved' ? '✅ Approved' : '✏️ Changes Requested') + ' — ' + friendlyGateTitle(res.gate),
-            res.tab + ' • "' + res.topic + '" updated to "' + res.decision + '".',
-            false,
-            `<a class="btn btn-navy" href="${esc(dashUrl)}">Open Admin App</a>`
-          );
-          document.getElementById('hdr-sub').textContent = 'Updated ✅';
-        } catch (err) {
-          showGateScreen('⚠️ Approval Failed', err.message, false, '');
-        }
+          showGateScreen((res.decision === 'Approved' ? 'Approved' : 'Changes Requested') + ' — ' + friendlyGate(res.gate), res.tab + ' • "' + res.topic + '" updated.', false, `<a class="btn btn-navy btn-full" href="${esc(dashUrl)}">Open Light Media OS</a>`);
+        } catch (err) { showGateScreen('Approval Failed', err.message, false, ''); }
         return;
       }
 
       if (!SESSION.apiUrl || !SESSION.key) {
-        document.getElementById('hdr-sub').textContent = 'Sign-in link needed';
-        showGateScreen(
-          '🔒 Private Company App',
-          'Open this app using your personal Admin or Team link, or paste your link below:',
-          true,
-          ''
-        );
+        showGateScreen('Private Company App', 'Open this app using your personal Admin or Team link, or paste your link below:', true, '');
         return;
       }
-
       refreshState();
     }
 
