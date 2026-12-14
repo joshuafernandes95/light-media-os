@@ -56,7 +56,7 @@
       --btn-h: 52px;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body { height: 100%; }
+    html, body { height: 100%; overflow-x: hidden; max-width: 100%; }
     body {
       margin: 0;
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
@@ -172,10 +172,12 @@
     .main-wrap {
       flex: 1;
       width: 100%;
+      min-width: 0;
     }
     main {
       padding: 16px 14px 20px;
       max-width: 720px;
+      width: 100%;
       margin: 0 auto;
     }
     .panel { display: none; animation: fadeIn .18s ease; }
@@ -298,29 +300,33 @@
     /* OVERVIEW 2-COLUMN DESKTOP LAYOUT */
     .overview-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 16px;
       align-items: start;
+    }
+    .overview-grid > *, .finance-grid > *, .biz-grid > *, .yt-channel-grid > *, .cards-grid > * {
+      min-width: 0;
     }
 
     /* BUSINESS CARDS GRID */
     .biz-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
       margin-bottom: 14px;
     }
     .biz-tile {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 15px;
+      padding: 13px;
       box-shadow: var(--shadow-card);
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 142px;
+      min-height: 138px;
+      width: 100%;
       text-align: left;
       transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
     }
@@ -355,14 +361,17 @@
     .dot-pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      font-size: 11.5px;
+      gap: 4px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 4px 9px;
+      padding: 3px 7px;
       border-radius: 999px;
       background: #F1F5F9;
       color: #334155;
       white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: #10B981; }
     .dot.amber { background: #F59E0B; }
@@ -395,8 +404,8 @@
     /* YOUTUBE CHANNEL CARDS & BAR CHART */
     .yt-channel-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
       margin-bottom: 16px;
     }
     .yt-ch-card {
@@ -637,7 +646,7 @@
     /* FINANCE DONUT & LAYOUT */
     .finance-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 16px;
       align-items: start;
     }
@@ -1015,11 +1024,12 @@
         padding: 24px 32px 44px;
       }
       .exec-kpi-grid { display: grid; }
-      .overview-grid { grid-template-columns: 7fr 5fr; gap: 20px; }
-      .biz-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
-      .yt-channel-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
-      .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
-      .finance-grid { grid-template-columns: 7fr 5fr; gap: 20px; }
+      .overview-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px; }
+      .biz-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+      .biz-tile { padding: 15px; }
+      .yt-channel-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+      .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .finance-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px; }
       .seg { width: auto; }
 
       /* Desktop Slide-Over Sheet from Right */
