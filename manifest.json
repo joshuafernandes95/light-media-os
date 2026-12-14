@@ -1,0 +1,22 @@
+{
+  "name": "Light Media Workflow OS",
+  "short_name": "Light Media OS",
+  "description": "Mobile Operations, Receipt OCR, YouTube Approvals, and Tasks",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#13294A",
+  "theme_color": "#13294A",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
