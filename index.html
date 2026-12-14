@@ -338,13 +338,64 @@
       backdrop-filter: blur(4px);
     }
     .thumb-tag.used { background: #059669; color: #FFFFFF; }
-    .thumb-meta { padding: 9px 11px; }
+    .thumb-share {
+      position: absolute;
+      top: 8px; right: 8px;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: rgba(15, 23, 42, 0.88);
+      color: #FDE047;
+      backdrop-filter: blur(4px);
+    }
+    .thumb-share.leader { background: #FEF08A; color: #0F172A; }
+    .thumb-meta { padding: 9px 11px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .thumb-title { font-size: 12.5px; font-weight: 800; color: var(--ink); line-height: 1.25; }
     .thumb-sub { font-size: 11px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .thumb-studio-box {
+      background: linear-gradient(180deg, #F8FAFF 0%, #EFF6FF 100%);
+      border: 1.5px solid #BFDBFE;
+      border-radius: 16px;
+      padding: 14px;
+      margin: 10px 0 12px;
+    }
+    .thumb-slot-row {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 9px;
+    }
+    .thumb-slot-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 7px;
+    }
+    .thumb-slot-inputs input {
+      min-height: 36px;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .thumb-gen-progress {
+      background: #0F1B33;
+      color: #FFFFFF;
+      border-radius: 11px;
+      padding: 10px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
     @media (max-width: 520px) {
       .perf-kpi-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .shorts-grid-2 { grid-template-columns: 1fr; }
       .thumb-grid { grid-template-columns: 1fr; }
+      .thumb-slot-inputs { grid-template-columns: 1fr; }
     }
 
     /* SECTION HEADERS & CARDS */
@@ -1733,6 +1784,9 @@
     let LAST_SYNC_TIME = '';
     let RENDERED_EPISODES = [];
     let ACTIVE_EP_DRAWER_KEY = '';
+    let ACTIVE_EP_OBJ = null;
+    let THUMB_STUDIO_PLAN = null;
+    let THUMB_GEN_BUSY = false;
     const EP_THUMB_CACHE = {};
 
     function getGreeting() {
@@ -2418,7 +2472,7 @@
     }
 
     /* ============================================================
-       EPISODE PERFORMANCE & THUMBNAIL A/B/C SHOWCASE DRAWER
+       EPISODE PERFORMANCE & THUMBNAIL A/B/C SHOWCASE DRAWER + AI STUDIO
        ============================================================ */
     function renderThumbGalleryHtml(thumbnails, folderUrl, loading) {
       if (loading && (!thumbnails || thumbnails.length === 0)) {
@@ -2426,29 +2480,237 @@
       }
       const list = thumbnails || [];
       const cardsHtml = list.length === 0
-        ? `<div class="helper-note" style="margin:8px 0 0;">No thumbnails uploaded yet. Drop Option A / B / C images inside this episode's Drive <b>04_Final_Exports/Thumbnails</b> folder and they appear here automatically.</div>`
+        ? `<div class="helper-note" style="margin:8px 0 0;">No thumbnails saved yet. Click <b>✨ Generate A / B / C</b> above to create 3 EP01-style thumbnails with Nano Banana 2.1 and auto-save them to Drive!</div>`
         : `
           <div class="thumb-grid">
-            ${list.map(t => `
-              <a class="thumb-card ${t.isUsed ? 'used' : ''}" target="_blank" href="${esc(t.fullUrl || t.driveUrl || t.previewUrl)}">
-                <div class="thumb-img-wrap">
-                  <img src="${esc(t.previewUrl)}" alt="${esc(t.label)}" loading="lazy">
-                  <span class="thumb-tag ${t.isUsed ? 'used' : ''}">${t.isUsed ? '✓ Used on YouTube' : 'Option'}</span>
+            ${list.map(t => {
+              const dlAttr = /^data:image\//.test(t.previewUrl || '')
+                ? `<a class="btn btn-soft btn-sm" style="min-height:28px;padding:3px 9px;font-size:11.5px;flex-shrink:0;" download="${esc(t.sublabel || 'thumbnail.jpg')}" href="${esc(t.previewUrl)}" onclick="event.stopPropagation();">Save</a>`
+                : '';
+              const shareHtml = t.sharePct
+                ? `<span class="thumb-share ${t.isUsed ? 'leader' : ''}">${t.isUsed ? '🏆 ' : ''}${esc(t.sharePct)} share</span>`
+                : '';
+              return `
+                <div class="thumb-card ${t.isUsed ? 'used' : ''}">
+                  <a class="thumb-img-wrap" target="_blank" href="${esc(t.fullUrl || t.driveUrl || t.previewUrl)}" style="display:block;">
+                    <img src="${esc(t.previewUrl)}" alt="${esc(t.label)}" loading="lazy">
+                    <span class="thumb-tag ${t.isUsed ? 'used' : ''}">${t.isUsed ? '✓ Used / Leading' : 'Option'}</span>
+                    ${shareHtml}
+                  </a>
+                  <div class="thumb-meta">
+                    <div style="min-width:0;flex:1;">
+                      <div class="thumb-title">${esc(t.label)}</div>
+                      <div class="thumb-sub">${esc(t.sublabel || 'Click to open full size ↗')}</div>
+                    </div>
+                    ${dlAttr}
+                  </div>
                 </div>
-                <div class="thumb-meta">
-                  <div class="thumb-title">${esc(t.label)}</div>
-                  <div class="thumb-sub">${esc(t.sublabel || 'Click to open full size ↗')}</div>
-                </div>
-              </a>
-            `).join('')}
+              `;
+            }).join('')}
           </div>
         `;
       return cardsHtml + (loading ? `<div class="muted" style="margin-top:8px;">Checking Drive for Option A / B / C thumbnails...</div>` : '');
     }
 
+    function renderThumbStudioHtml(planData, busyMsg) {
+      if (!planData || !planData.options) return '';
+      const hasKey = Boolean(planData.hasGeminiKey || (APP_STATE && APP_STATE.hasGeminiKey));
+      const refBadge = planData.hasStyleRef
+        ? '<span class="badge badge-green" style="font-size:11px;padding:2px 8px;">Host Reference Locked ✓</span>'
+        : '<span class="badge badge-slate" style="font-size:11px;padding:2px 8px;">Nano Banana 2.1</span>';
+
+      return `
+        <div class="thumb-studio-box">
+          <div class="item-meta-row" style="margin-bottom:8px;">
+            <div>
+              <div style="font-weight:800;font-size:13.5px;color:#1E3A8A;">✨ AI Thumbnail Studio (A / B / C)</div>
+              <div class="muted" style="font-size:11.5px;">EP01 winning style · Edit text below or generate right away (auto-saves to Drive)</div>
+            </div>
+            ${refBadge}
+          </div>
+          ${!hasKey ? `
+            <div class="helper-note" style="margin:0 0 10px;background:#FEF3C7;border-color:#FCD34D;color:#92400E;">
+              Add your Gemini API Key once in <b>Google Sheet → ⚡ Workflow OS → Configure Gemini API Key</b> to unlock 1-click generation.
+            </div>
+          ` : ''}
+          ${planData.options.map(opt => `
+            <div class="thumb-slot-row">
+              <div class="item-meta-row">
+                <span style="font-size:12px;font-weight:800;color:var(--ink);">Option ${esc(opt.slot)} · <span class="muted" style="font-weight:700;">${esc(opt.archetype)}</span></span>
+                <button class="btn btn-soft btn-sm" style="min-height:28px;padding:3px 10px;font-size:11.5px;" ${THUMB_GEN_BUSY ? 'disabled' : ''} onclick="generateSingleThumb('${esc(opt.slot)}')">Generate ${esc(opt.slot)}</button>
+              </div>
+              <div class="thumb-slot-inputs">
+                <input type="text" id="tg-top-${esc(opt.slot)}" value="${esc(opt.topText)}" placeholder="Top yellow headline">
+                <input type="text" id="tg-bot-${esc(opt.slot)}" value="${esc(opt.bottomText)}" placeholder="${opt.slot === 'C' ? 'Left vs Right tags' : 'Red banner text'}">
+              </div>
+              <input type="text" id="tg-vis-${esc(opt.slot)}" value="${esc(opt.visualCue)}" placeholder="Background visual cue..." style="margin-top:6px;min-height:34px;padding:6px 10px;font-size:12px;color:var(--ink-2);">
+            </div>
+          `).join('')}
+          <div class="row-actions" style="margin-top:8px;">
+            <button class="btn btn-primary btn-sm btn-flex" id="tg-all-btn" ${THUMB_GEN_BUSY ? 'disabled' : ''} onclick="generateAllThumbsABC()">
+              ✨ Generate All 3 (A, B, C) &amp; Save to Drive
+            </button>
+            <button class="btn btn-soft btn-sm" ${THUMB_GEN_BUSY ? 'disabled' : ''} onclick="openThumbStudio(true)">Re-plan Hooks</button>
+          </div>
+          ${busyMsg ? `
+            <div class="thumb-gen-progress spinning">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="2.4"><path d="M21 12a9 9 0 1 1-2.64-6.36"/></svg>
+              <span>${esc(busyMsg)}</span>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    async function openThumbStudio(forceReplan = false) {
+      const e = ACTIVE_EP_OBJ;
+      if (!e) return;
+      const box = document.getElementById('epd-studio-wrap');
+      if (!box) return;
+      if (!forceReplan && box.innerHTML.trim() && THUMB_STUDIO_PLAN && THUMB_STUDIO_PLAN._key === ACTIVE_EP_DRAWER_KEY) {
+        box.innerHTML = '';
+        return;
+      }
+      box.innerHTML = `<div class="thumb-gen-progress spinning"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="2.4"><path d="M21 12a9 9 0 1 1-2.64-6.36"/></svg><span>Planning 3 EP01-style A / B / C thumbnail hooks for "${esc(e.topic)}"...</span></div>`;
+      try {
+        const res = await callApi('planThumbnailHooks', {
+          tab: e.tab,
+          channel: e.channel,
+          topic: e.topic,
+          notes: e.notes || ''
+        });
+        res._key = ACTIVE_EP_DRAWER_KEY;
+        THUMB_STUDIO_PLAN = res;
+        box.innerHTML = renderThumbStudioHtml(res, '');
+      } catch (err) {
+        if (/Unknown API op/i.test(err.message)) {
+          box.innerHTML = `<div class="helper-note" style="margin:8px 0;">Paste the latest Apps Script bundle first (already on your clipboard!) to unlock the 1-click AI Thumbnail Studio.</div>`;
+        } else {
+          box.innerHTML = `<div class="helper-note" style="margin:8px 0;background:#FEE2E2;border-color:#FCA5A5;color:#991B1B;">Could not plan hooks: ${esc(err.message)}</div>`;
+        }
+      }
+    }
+
+    function readStudioInputsForSlot(slot) {
+      const topEl = document.getElementById('tg-top-' + slot);
+      const botEl = document.getElementById('tg-bot-' + slot);
+      const visEl = document.getElementById('tg-vis-' + slot);
+      if (THUMB_STUDIO_PLAN && THUMB_STUDIO_PLAN.options) {
+        const opt = THUMB_STUDIO_PLAN.options.find(o => o.slot === slot);
+        if (opt) {
+          if (topEl) opt.topText = topEl.value.trim();
+          if (botEl) opt.bottomText = botEl.value.trim();
+          if (visEl) opt.visualCue = visEl.value.trim();
+          return opt;
+        }
+      }
+      return {
+        slot: slot,
+        topText: topEl ? topEl.value.trim() : '',
+        bottomText: botEl ? botEl.value.trim() : '',
+        visualCue: visEl ? visEl.value.trim() : ''
+      };
+    }
+
+    function upsertGeneratedThumbInGallery(cacheKey, res) {
+      if (!res || !res.thumbnail) return;
+      const existing = EP_THUMB_CACHE[cacheKey] || { ok: true, thumbnails: [], thumbsFolderUrl: res.thumbsFolderUrl || '' };
+      if (res.thumbsFolderUrl) existing.thumbsFolderUrl = res.thumbsFolderUrl;
+      const list = (existing.thumbnails || []).slice();
+      const slotPrefix = 'option ' + String(res.slot || '').toLowerCase();
+      const replaceIdx = list.findIndex(t => !t.isUsed && String(t.label || '').toLowerCase().indexOf(slotPrefix) === 0);
+      if (replaceIdx !== -1) list[replaceIdx] = res.thumbnail;
+      else list.push(res.thumbnail);
+      existing.thumbnails = list;
+      EP_THUMB_CACHE[cacheKey] = existing;
+
+      if (ACTIVE_EP_DRAWER_KEY === cacheKey) {
+        const wrap = document.getElementById('epd-thumbs-wrap');
+        const fl = document.getElementById('epd-thumbs-folder-link');
+        if (wrap) wrap.innerHTML = renderThumbGalleryHtml(list, existing.thumbsFolderUrl, false);
+        if (fl && existing.thumbsFolderUrl) { fl.href = existing.thumbsFolderUrl; fl.style.display = ''; }
+      }
+    }
+
+    async function generateSingleThumb(slot, silent = false) {
+      const e = ACTIVE_EP_OBJ;
+      if (!e || THUMB_GEN_BUSY) return false;
+      const cacheKey = ACTIVE_EP_DRAWER_KEY;
+      const cfg = readStudioInputsForSlot(slot);
+      THUMB_GEN_BUSY = true;
+      const box = document.getElementById('epd-studio-wrap');
+      if (box && THUMB_STUDIO_PLAN) box.innerHTML = renderThumbStudioHtml(THUMB_STUDIO_PLAN, 'Generating Option ' + slot + ' with Nano Banana 2.1 & saving to Drive...');
+      try {
+        const res = await callApi('generateThumbnailOption', {
+          tab: e.tab,
+          channel: e.channel,
+          rowNum: e.rowNum,
+          topic: e.topic,
+          folderUrl: e.folderUrl || '',
+          slot: slot,
+          topText: cfg.topText,
+          bottomText: cfg.bottomText,
+          visualCue: cfg.visualCue,
+          replaceSlot: true
+        });
+        upsertGeneratedThumbInGallery(cacheKey, res);
+        if (!silent) showToast('Option ' + slot + ' generated & saved to Drive ✓');
+        return true;
+      } catch (err) {
+        showToast('Option ' + slot + ' failed: ' + err.message);
+        return false;
+      } finally {
+        THUMB_GEN_BUSY = false;
+        if (box && THUMB_STUDIO_PLAN && ACTIVE_EP_DRAWER_KEY === cacheKey) {
+          box.innerHTML = renderThumbStudioHtml(THUMB_STUDIO_PLAN, '');
+        }
+      }
+    }
+
+    async function generateAllThumbsABC() {
+      const e = ACTIVE_EP_OBJ;
+      if (!e || THUMB_GEN_BUSY) return;
+      const cacheKey = ACTIVE_EP_DRAWER_KEY;
+      const cfgs = ['A', 'B', 'C'].map(sl => readStudioInputsForSlot(sl));
+      THUMB_GEN_BUSY = true;
+      const box = document.getElementById('epd-studio-wrap');
+      let okCount = 0;
+      try {
+        for (let i = 0; i < cfgs.length; i++) {
+          const cfg = cfgs[i];
+          if (box && THUMB_STUDIO_PLAN && ACTIVE_EP_DRAWER_KEY === cacheKey) {
+            box.innerHTML = renderThumbStudioHtml(THUMB_STUDIO_PLAN, `Generating Option ${cfg.slot} (${i + 1} of 3) with Nano Banana 2.1 & saving to Drive...`);
+          }
+          const res = await callApi('generateThumbnailOption', {
+            tab: e.tab,
+            channel: e.channel,
+            rowNum: e.rowNum,
+            topic: e.topic,
+            folderUrl: e.folderUrl || '',
+            slot: cfg.slot,
+            topText: cfg.topText,
+            bottomText: cfg.bottomText,
+            visualCue: cfg.visualCue,
+            replaceSlot: true
+          });
+          upsertGeneratedThumbInGallery(cacheKey, res);
+          okCount++;
+        }
+        showToast(`All ${okCount} A / B / C thumbnails generated & saved to Drive ✓`);
+      } catch (err) {
+        showToast('Stopped after ' + okCount + '/3: ' + err.message);
+      } finally {
+        THUMB_GEN_BUSY = false;
+        if (box && THUMB_STUDIO_PLAN && ACTIVE_EP_DRAWER_KEY === cacheKey) {
+          box.innerHTML = renderThumbStudioHtml(THUMB_STUDIO_PLAN, '');
+        }
+      }
+    }
+
     async function openEpisodeDrawer(epIdx) {
       const e = RENDERED_EPISODES[epIdx];
       if (!e) return;
+      ACTIVE_EP_OBJ = e;
       document.getElementById('epd-channel').textContent = e.channel + ' (' + e.handle + ') · ' + fmtFriendlyDate(e.targetDate);
       document.getElementById('epd-title').textContent = e.topic;
 
@@ -2565,8 +2827,12 @@
 
         <div class="sec-head" style="margin:6px 0 4px;">
           <div class="sec-title">Thumbnails · Used vs Options (A / B / C)</div>
-          <a class="muted" id="epd-thumbs-folder-link" target="_blank" href="${esc((cached && cached.thumbsFolderUrl) || e.folderUrl || '#')}" style="font-weight:700;text-decoration:none;color:var(--accent);${e.folderUrl ? '' : 'display:none;'}">Open in Drive ↗</a>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button class="btn btn-primary btn-sm" style="min-height:30px;padding:4px 11px;font-size:12px;" onclick="openThumbStudio(false)">✨ Generate A / B / C</button>
+            <a class="muted" id="epd-thumbs-folder-link" target="_blank" href="${esc((cached && cached.thumbsFolderUrl) || e.folderUrl || '#')}" style="font-weight:700;text-decoration:none;color:var(--accent);${e.folderUrl ? '' : 'display:none;'}">Drive ↗</a>
+          </div>
         </div>
+        <div id="epd-studio-wrap"></div>
         <div id="epd-thumbs-wrap">
           ${renderThumbGalleryHtml(cached ? cached.thumbnails : initialThumbs, e.folderUrl, !cached && Boolean(e.folderUrl))}
         </div>
