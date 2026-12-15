@@ -2261,7 +2261,7 @@
             <div style="font-weight:800;margin:6px 0 4px;font-size:0.98em;">${esc(t.title)}</div>
             <div class="muted" style="margin-bottom:8px;">${esc(t.projectName.replace(' Channel', ''))}${t.assignee ? ' · ' + esc(t.assignee) : ''}</div>
             <div class="row-actions" style="margin-top:6px;">
-              ${t.sourceUrl ? `<a class="btn btn-soft btn-sm" target="_blank" href="${esc(t.sourceUrl)}">${esc(sourceLinkLabel(t.sourceUrl, t.title))}</a>` : ''}
+              ${resolveExternalUrl(t.sourceUrl) ? `<a class="btn btn-soft btn-sm" target="_blank" rel="noopener" href="${esc(resolveExternalUrl(t.sourceUrl))}">${esc(sourceLinkLabel(t.sourceUrl, t.title))}</a>` : ''}
               <button class="btn btn-green btn-sm" onclick="taskAction(${t.rowNum}, 'confirm', '${esc(t.title)}')">Approve</button>
               <button class="btn btn-danger-soft btn-sm" onclick="taskAction(${t.rowNum}, 'dismiss', '${esc(t.title)}')">Dismiss</button>
             </div>
@@ -2322,7 +2322,7 @@
               <div class="muted" style="margin-top:2px;">${esc(t.projectName.replace(' Channel', ''))}${t.assignee ? ' · <b>' + esc(t.assignee) + '</b>' : ''}${t.dueDate ? ' · Due ' + esc(fmtFriendlyDate(t.dueDate)) : ''}</div>
             </div>
             <div style="display:flex;align-items:center;gap:8px;">
-              ${t.sourceUrl ? `<a class="link-pill" target="_blank" href="${esc(t.sourceUrl)}">${esc(sourceLinkLabel(t.sourceUrl, t.title))}</a>` : ''}
+              ${resolveExternalUrl(t.sourceUrl) ? `<a class="link-pill" target="_blank" rel="noopener" href="${esc(resolveExternalUrl(t.sourceUrl))}">${esc(sourceLinkLabel(t.sourceUrl, t.title))}</a>` : ''}
               <button class="btn btn-green btn-sm" onclick="taskAction(${t.rowNum}, 'done', '${esc(t.title)}')">Done</button>
             </div>
           </div>
@@ -2813,9 +2813,20 @@
       }
     }
 
+    function resolveExternalUrl(url) {
+      const u = String(url || '').trim();
+      if (!u) return '';
+      if (u.startsWith('#gid=')) {
+        const base = (APP_STATE && APP_STATE.spreadsheetUrl) ? APP_STATE.spreadsheetUrl.split('#')[0] : '';
+        return base ? (base + u) : '';
+      }
+      return u;
+    }
+
     function sourceLinkLabel(url, title) {
       const u = String(url || '').toLowerCase();
       const t = String(title || '').toLowerCase();
+      if (u.startsWith('#gid=')) return 'Open Sheet Tab ↗';
       if (/script|flow|plan|dossier|podcast|ep\d+/.test(t) || u.includes('/file/d/')) {
         return 'Open Script ↗';
       }
@@ -3401,7 +3412,7 @@
           ${t.blocker ? `<p class="item-desc">${esc(t.blocker)}</p>` : ''}
           <div class="item-meta-row" style="margin-top:8px;">
             ${t.dueDate ? `<span class="muted">Due: <b>${esc(fmtFriendlyDate(t.dueDate))}</b></span>` : '<span></span>'}
-            ${t.sourceUrl ? `<a class="link-pill" target="_blank" href="${esc(t.sourceUrl)}">${esc(sourceLinkLabel(t.sourceUrl, t.title))}</a>` : ''}
+            ${resolveExternalUrl(t.sourceUrl) ? `<a class="link-pill" target="_blank" rel="noopener" href="${esc(resolveExternalUrl(t.sourceUrl))}">${esc(sourceLinkLabel(t.sourceUrl, t.title))}</a>` : ''}
           </div>
           <div class="row-actions">
             ${(role === 'admin' && t.confirmation === 'Needs confirmation')
