@@ -2514,30 +2514,23 @@
 
     function renderThumbStudioHtml(planData, busyMsg) {
       if (!planData || !planData.options) return '';
-      const hasKey = Boolean(planData.hasGeminiKey || (APP_STATE && APP_STATE.hasGeminiKey));
       const refBadge = planData.hasStyleRef
         ? '<span class="badge badge-green" style="font-size:11px;padding:2px 8px;">Host Reference Locked ✓</span>'
-        : '<span class="badge badge-slate" style="font-size:11px;padding:2px 8px;">Nano Banana 2.1</span>';
+        : '<span class="badge badge-slate" style="font-size:11px;padding:2px 8px;">EP01 Style Blueprint</span>';
 
       return `
         <div class="thumb-studio-box">
           <div class="item-meta-row" style="margin-bottom:8px;">
             <div>
-              <div style="font-weight:800;font-size:13.5px;color:#1E3A8A;">✨ AI Thumbnail Studio (A / B / C)</div>
-              <div class="muted" style="font-size:11.5px;">EP01 winning style · Edit text below or generate right away (auto-saves to Drive)</div>
+              <div style="font-weight:800;font-size:13.5px;color:#1E3A8A;">✨ A / B / C Thumbnail Planner (EP01 Winning Style)</div>
+              <div class="muted" style="font-size:11.5px;">Edit any headline below, then click <b>Copy for Antigravity</b> to generate all 3 for ₹0 &amp; auto-upload to Drive!</div>
             </div>
             ${refBadge}
           </div>
-          ${!hasKey ? `
-            <div class="helper-note" style="margin:0 0 10px;background:#FEF3C7;border-color:#FCD34D;color:#92400E;">
-              Add your Gemini API Key once in <b>Google Sheet → ⚡ Workflow OS → Configure Gemini API Key</b> to unlock 1-click generation.
-            </div>
-          ` : ''}
           ${planData.options.map(opt => `
             <div class="thumb-slot-row">
               <div class="item-meta-row">
                 <span style="font-size:12px;font-weight:800;color:var(--ink);">Option ${esc(opt.slot)} · <span class="muted" style="font-weight:700;">${esc(opt.archetype)}</span></span>
-                <button class="btn btn-soft btn-sm" style="min-height:28px;padding:3px 10px;font-size:11.5px;" ${THUMB_GEN_BUSY ? 'disabled' : ''} onclick="generateSingleThumb('${esc(opt.slot)}')">Generate ${esc(opt.slot)}</button>
               </div>
               <div class="thumb-slot-inputs">
                 <input type="text" id="tg-top-${esc(opt.slot)}" value="${esc(opt.topText)}" placeholder="Top yellow headline">
@@ -2546,11 +2539,15 @@
               <input type="text" id="tg-vis-${esc(opt.slot)}" value="${esc(opt.visualCue)}" placeholder="Background visual cue..." style="margin-top:6px;min-height:34px;padding:6px 10px;font-size:12px;color:var(--ink-2);">
             </div>
           `).join('')}
-          <div class="row-actions" style="margin-top:8px;">
-            <button class="btn btn-primary btn-sm btn-flex" id="tg-all-btn" ${THUMB_GEN_BUSY ? 'disabled' : ''} onclick="generateAllThumbsABC()">
-              ✨ Generate All 3 (A, B, C) &amp; Save to Drive
+          <div class="row-actions" style="margin-top:10px;">
+            <button class="btn btn-primary btn-sm btn-flex" onclick="copyAntigravityThumbPrompt()">
+              Copy A / B / C Plan for Antigravity (₹0 Free)
             </button>
-            <button class="btn btn-soft btn-sm" ${THUMB_GEN_BUSY ? 'disabled' : ''} onclick="openThumbStudio(true)">Re-plan Hooks</button>
+            <button class="btn btn-soft btn-sm" ${THUMB_GEN_BUSY ? 'disabled' : ''} onclick="openThumbStudio(true)">Re-plan Ideas</button>
+          </div>
+          <div class="muted" style="margin-top:8px;font-size:11.5px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <span>Paste into any Antigravity chat → images auto-upload to Drive &amp; appear below!</span>
+            <button class="btn btn-soft btn-sm" style="min-height:26px;padding:2px 9px;font-size:11px;" ${THUMB_GEN_BUSY ? 'disabled' : ''} onclick="generateAllThumbsABC()" title="Requires paid billing tier on Gemini API key">Run via Paid API</button>
           </div>
           ${busyMsg ? `
             <div class="thumb-gen-progress spinning">
@@ -2563,8 +2560,18 @@
     }
 
     function buildAntigravityThumbPrompt(e) {
-      const folderPart = e.folderUrl ? (' and upload them to its Drive folder (' + e.folderUrl + ' -> 04_Final_Exports/Thumbnails)') : ' and upload them to its Drive 04_Final_Exports/Thumbnails folder';
-      return 'Using the light-media-thumbnails skill (EP01 winning direct-to-camera style), generate 3 high-CTR A/B/C YouTube thumbnails (Option A, Option B, Option C) for ' + e.channel + ' — "' + e.topic + '"' + folderPart + '.';
+      const folderPart = e.folderUrl ? ('Drive folder: ' + e.folderUrl + ' (save inside 04_Final_Exports/Thumbnails as Option_A_*.png, Option_B_*.png, Option_C_*.png)') : 'Upload to its Drive 04_Final_Exports/Thumbnails folder';
+      const slots = ['A', 'B', 'C'].map(sl => readStudioInputsForSlot(sl)).filter(s => s && (s.topText || s.bottomText));
+      if (slots.length === 3) {
+        return [
+          'Using the light-media-thumbnails skill (EP01 winning direct-to-camera style, zero mic/laptop), generate all 3 A/B/C YouTube thumbnails for ' + e.channel + ' — "' + e.topic + '" and upload them directly to Google Drive:',
+          '- Option A (Personal Impact — EP01 46.5% Winner Style): Top yellow "' + slots[0].topText + '" + Red slab "' + slots[0].bottomText + '" | Scene: ' + slots[0].visualCue,
+          '- Option B (Shock Stat + Red Arrow): Top yellow "' + slots[1].topText + '" + Urgent red box "' + slots[1].bottomText + '" | Scene: ' + slots[1].visualCue,
+          '- Option C (Visual Split Contrast): Top yellow "' + slots[2].topText + '" + Split tags "' + slots[2].bottomText + '" | Scene: ' + slots[2].visualCue,
+          folderPart
+        ].join('\n');
+      }
+      return 'Using the light-media-thumbnails skill (EP01 winning direct-to-camera style), generate 3 high-CTR A/B/C YouTube thumbnails (Option A, Option B, Option C) for ' + e.channel + ' — "' + e.topic + '". ' + folderPart;
     }
 
     async function copyAntigravityThumbPrompt() {
@@ -2735,7 +2742,11 @@
         }
         showToast(`All ${okCount} A / B / C thumbnails generated & saved to Drive ✓`);
       } catch (err) {
-        showToast('Stopped after ' + okCount + '/3: ' + err.message);
+        if (/Free Tier|429|limit:\s*0/i.test(err.message)) {
+          showToast('Your Gemini key is Free Tier (0 image/day). Click "Copy A / B / C Plan for Antigravity" to generate for ₹0!');
+        } else {
+          showToast('Stopped after ' + okCount + '/3: ' + err.message);
+        }
       } finally {
         THUMB_GEN_BUSY = false;
         if (box && THUMB_STUDIO_PLAN && ACTIVE_EP_DRAWER_KEY === cacheKey) {
