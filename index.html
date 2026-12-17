@@ -2264,6 +2264,21 @@
       `).join('');
     }
 
+    function sortTasksDrDFirst(list) {
+      return (list || []).slice().sort((a, b) => {
+        const rank = (t) => {
+          const isDrD = t.projectId === 'PRJ-001' || /dr\.?\s*d/i.test(String(t.projectName || ''));
+          const isShort = /\bshort\b/i.test(String(t.title || ''));
+          const isScript = /script|dossier|flow|plan/i.test(String(t.title || ''));
+          if (isDrD && !isShort && isScript) return 0;
+          if (isDrD && !isShort) return 1;
+          if (isDrD) return 2;
+          return 3;
+        };
+        return rank(a) - rank(b);
+      });
+    }
+
     function renderHomeWidgets(state) {
       // 1. Waiting for Boss OK inline queue on Overview (Admin only)
       const bossWrap = document.getElementById('home-boss-body');
@@ -2331,9 +2346,9 @@
         }).join('') + `<div class="muted" style="margin-top:10px;display:flex;justify-content:space-between;"><span>Total Network: <b>${fmtCompact((state.ytSummary || {}).totalSubs || 0)} subs</b></span><span><b>${Number((state.ytSummary || {}).totalViews28 || 0).toLocaleString('en-IN')}</b> views (28d)</span></div>`;
       }
 
-      // 3. Active Week Spotlight (Confirmed Team Tasks sorted by due date)
+      // 3. Active Week Spotlight (Confirmed Team Tasks — Dr. D Podcast long-form always #1)
       const schedWrap = document.getElementById('home-schedule-body');
-      const teamTasks = (state.tasks || []).filter(t => t.confirmation !== 'Needs confirmation').slice(0, 6);
+      const teamTasks = sortTasksDrDFirst((state.tasks || []).filter(t => t.confirmation !== 'Needs confirmation')).slice(0, 6);
       if (teamTasks.length === 0) {
         schedWrap.innerHTML = '<div class="ok-bar" style="margin:0;"><span>No open team deliverables right now</span><span>✓</span></div>';
       } else {
@@ -3420,6 +3435,7 @@
       if (SEARCH_QUERY) {
         list = list.filter(t => (t.title + ' ' + t.projectName + ' ' + t.assignee + ' ' + t.blocker).toLowerCase().includes(SEARCH_QUERY));
       }
+      list = sortTasksDrDFirst(list);
 
       if (list.length === 0) {
         container.innerHTML = `<div class="ok-bar"><span>${TASK_VIEW === 'decide' ? 'Nothing waiting on your decision right now!' : 'No open tasks in this view!'}</span><span>✓</span></div>`;
