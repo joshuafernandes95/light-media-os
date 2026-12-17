@@ -2050,20 +2050,37 @@
       document.getElementById('sb-role-lbl').textContent = isAdmin ? 'Executive Admin' : 'Team Member';
 
       if (!isAdmin) {
-        document.getElementById('hero-strip').style.display = 'none';
-        document.getElementById('nav-home').style.display = 'none';
-        document.getElementById('nav-media').style.display = 'none';
-        document.getElementById('sb-home').style.display = 'none';
-        document.getElementById('sb-media').style.display = 'none';
-        document.getElementById('sb-admin-links').style.display = 'none';
+        document.getElementById('hero-strip').style.display = 'grid';
+        document.getElementById('sb-sheet-link').style.display = 'none';
         document.getElementById('sb-bill-lbl').textContent = 'Add Bill';
         document.getElementById('nav-bill-lbl').textContent = 'Add Bill';
-        document.getElementById('panel-home').style.display = 'none';
-        document.getElementById('panel-media').style.display = 'none';
         document.getElementById('finance-admin-col').style.display = 'none';
         document.getElementById('finance-grid').style.gridTemplateColumns = 'minmax(0, 560px)';
         document.getElementById('tasks-seg').style.display = 'none';
-        document.getElementById('bottom-nav').style.gridTemplateColumns = 'repeat(2, 1fr)';
+        const bossCard = document.getElementById('home-boss-card');
+        if (bossCard) bossCard.style.display = 'none';
+        const billsHome = document.getElementById('bills-home-wrap');
+        if (billsHome) billsHome.style.display = 'none';
+        const mobFin = document.querySelector('#panel-home .mobile-only');
+        if (mobFin) mobFin.style.display = 'none';
+        const ytSyncBtn = document.getElementById('yt-live-sync-btn');
+        if (ytSyncBtn) ytSyncBtn.style.display = 'none';
+        // Relabel top KPI cards & mobile hero tiles for Team (no approvals, no confidential finance)
+        const kpiCards = document.querySelectorAll('#exec-kpi-grid .exec-kpi');
+        if (kpiCards[0]) {
+          kpiCards[0].setAttribute('onclick', "switchTab('media')");
+          kpiCards[0].querySelector('.exec-kpi-lbl').textContent = 'Active Episodes';
+        }
+        if (kpiCards[3]) {
+          kpiCards[3].setAttribute('onclick', "switchTab('notes')");
+          kpiCards[3].querySelector('.exec-kpi-lbl').textContent = 'Quick Notes';
+        }
+        const t1 = document.getElementById('tile-decide');
+        const t2 = document.getElementById('tile-bills');
+        const t3 = document.getElementById('tile-videos');
+        if (t1) { t1.setAttribute('onclick', "switchTab('tasks')"); t1.querySelector('.stat-lbl').textContent = 'Open Tasks'; }
+        if (t2) { t2.setAttribute('onclick', "switchTab('media')"); t2.querySelector('.stat-lbl').textContent = 'Active Eps'; }
+        if (t3) { t3.setAttribute('onclick', "switchTab('notes')"); t3.querySelector('.stat-lbl').textContent = 'Quick Notes'; }
         TASK_VIEW = 'team';
 
         const statusEl = document.getElementById('b-status');
@@ -2072,7 +2089,7 @@
         document.getElementById('team-bill-note').style.display = 'block';
         document.getElementById('t-confirm-wrap').style.display = 'none';
         document.getElementById('t-confirm').checked = false;
-        switchTab('bill');
+        switchTab('home');
       } else {
         document.getElementById('hero-strip').style.display = 'grid';
         document.getElementById('finance-admin-col').style.display = 'block';
@@ -2202,8 +2219,11 @@
         {
           key: 'resort', title: 'Resort', iconClass: 'ic-resort',
           svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>',
-          dot: resortLinked ? '' : 'amber', status: resortLinked ? 'Synced' : 'Sheet Pending',
-          metric: resortLinked ? (fmtINR(f.resortSpent) + ' spent · ' + f.resortUtilPct + '%') : 'Awaiting live Resort Sheet link',
+          dot: state.role === 'admin' ? (resortLinked ? '' : 'amber') : '',
+          status: state.role === 'admin' ? (resortLinked ? 'Synced' : 'Sheet Pending') : 'Active',
+          metric: state.role === 'admin'
+            ? (resortLinked ? (fmtINR(f.resortSpent) + ' spent · ' + f.resortUtilPct + '%') : 'Awaiting live Resort Sheet link')
+            : 'Site operations, tasks & Drive folder',
           foot: (resProj && resProj.openTasks) ? resProj.openTasks + ' open task' : 'Open Resort'
         },
         {
@@ -2245,10 +2265,11 @@
     }
 
     function renderHomeWidgets(state) {
-      // 1. Waiting for Boss OK inline queue on Overview
+      // 1. Waiting for Boss OK inline queue on Overview (Admin only)
+      const bossWrap = document.getElementById('home-boss-body');
+      if (state.role === 'admin' && bossWrap) {
       const bossTasks = (state.tasks || []).filter(t => t.confirmation === 'Needs confirmation');
       const vidApps = state.approvals || [];
-      const bossWrap = document.getElementById('home-boss-body');
       if (bossTasks.length === 0 && vidApps.length === 0) {
         bossWrap.innerHTML = '<div class="ok-bar" style="margin:0;"><span>All clear — nothing waiting on your OK</span><span>✓</span></div>';
       } else {
@@ -2282,6 +2303,7 @@
           </div>
         `).join('');
         bossWrap.innerHTML = taskHtml + vidHtml;
+      }
       }
 
       // 2. YouTube 28-Day Views Horizontal Bar Chart
@@ -2352,7 +2374,7 @@
        RENDER: MEDIA & YOUTUBE STUDIO TAB
        ============================================================ */
     function renderMedia() {
-      if (!APP_STATE || APP_STATE.role !== 'admin') return;
+      if (!APP_STATE) return;
       const yt = APP_STATE.ytSummary || { channels: [] };
       const chGrid = document.getElementById('yt-channel-grid');
       const syncLbl = document.getElementById('yt-last-sync');
@@ -3100,7 +3122,7 @@
         <div class="row-actions" style="margin:0 0 14px;">
           ${e.videoLink ? `<a class="btn btn-navy btn-sm" target="_blank" href="${esc(e.videoLink)}">Watch Main Video ↗</a>` : ''}
           ${e.folderUrl ? `<a class="btn btn-soft btn-sm" target="_blank" href="${esc(e.folderUrl)}">Open Episode Drive ↗</a>` : ''}
-          <button class="btn btn-soft btn-sm" onclick="closeDrawer('ep-drawer');syncLiveYouTube();">↻ Sync Live Stats</button>
+          ${APP_STATE && APP_STATE.role === 'admin' ? `<button class="btn btn-soft btn-sm" onclick="closeDrawer('ep-drawer');syncLiveYouTube();">↻ Sync Live Stats</button>` : ''}
         </div>
 
         ${perfHtml}
@@ -3118,7 +3140,7 @@
         <div class="sec-head" style="margin:6px 0 4px;">
           <div class="sec-title">Thumbnails · Used vs Options (A / B / C)</div>
           <div style="display:flex;align-items:center;gap:8px;">
-            <button class="btn btn-primary btn-sm" style="min-height:30px;padding:4px 11px;font-size:12px;" onclick="openThumbStudio(false)">✨ Generate A / B / C</button>
+            ${APP_STATE && APP_STATE.role === 'admin' ? `<button class="btn btn-primary btn-sm" style="min-height:30px;padding:4px 11px;font-size:12px;" onclick="openThumbStudio(false)">✨ Generate A / B / C</button>` : ''}
             <a class="muted" id="epd-thumbs-folder-link" target="_blank" href="${esc((cached && cached.thumbsFolderUrl) || e.folderUrl || '#')}" style="font-weight:700;text-decoration:none;color:var(--accent);${e.folderUrl ? '' : 'display:none;'}">Drive ↗</a>
           </div>
         </div>
@@ -3130,10 +3152,10 @@
         <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border);">
           <div class="item-meta-row" style="margin-bottom:6px;">
             <span class="sec-title" style="margin:0;">Episode Notes</span>
-            <button class="btn btn-soft btn-sm" style="min-height:28px;padding:3px 10px;font-size:11.5px;" onclick="toggleEpisodeNoteEdit(true)">Edit Note</button>
+            ${APP_STATE && APP_STATE.role === 'admin' ? `<button class="btn btn-soft btn-sm" style="min-height:28px;padding:3px 10px;font-size:11.5px;" onclick="toggleEpisodeNoteEdit(true)">Edit Note</button>` : ''}
           </div>
           <div id="epd-note-view">
-            <div id="epd-note-text" class="muted" style="white-space:pre-wrap;line-height:1.5;color:var(--ink-2);">${esc(e.notes || 'No notes yet — tap Edit Note to add one.')}</div>
+            <div id="epd-note-text" class="muted" style="white-space:pre-wrap;line-height:1.5;color:var(--ink-2);">${esc(e.notes || (APP_STATE && APP_STATE.role === 'admin' ? 'No notes yet — tap Edit Note to add one.' : 'No notes added for this episode yet.'))}</div>
           </div>
           <div id="epd-note-edit" style="display:none;">
             <textarea id="epd-note-input" rows="3" placeholder="Add episode shoot notes, reminders, or updates...">${esc(e.notes || '')}</textarea>
@@ -3337,9 +3359,11 @@
       } else if (key === 'resort') {
         titleEl.textContent = 'Resort Operations';
         const linked = Boolean(f.resortExternalLinked) || Number(f.resortSpent || 0) > 0;
-        const budgetHtml = linked
-          ? `<div class="kpi-grid" style="margin-bottom:12px;"><div class="kpi"><div class="lbl">Spent</div><div class="val">${fmtINR(f.resortSpent)}</div></div><div class="kpi"><div class="lbl">Remaining</div><div class="val">${fmtINR(f.resortRemaining)}</div></div></div>`
-          : `<div class="helper-note" style="margin:0 0 12px;">No external Resort Google Sheet connected yet. Once the Resort team shares their link, plug it into <b>Workflow OS → Connect External Resort Google Sheet</b> and live numbers sync here automatically.</div>`;
+        const budgetHtml = APP_STATE.role === 'admin'
+          ? (linked
+            ? `<div class="kpi-grid" style="margin-bottom:12px;"><div class="kpi"><div class="lbl">Spent</div><div class="val">${fmtINR(f.resortSpent)}</div></div><div class="kpi"><div class="lbl">Remaining</div><div class="val">${fmtINR(f.resortRemaining)}</div></div></div>`
+            : `<div class="helper-note" style="margin:0 0 12px;">No external Resort Google Sheet connected yet. Once the Resort team shares their link, plug it into <b>Workflow OS → Connect External Resort Google Sheet</b> and live numbers sync here automatically.</div>`)
+          : '';
         bodyEl.innerHTML = budgetHtml + projBlock(byId['PRJ-006']);
       } else if (key === 'spartan') {
         titleEl.textContent = 'Spartan Legacy (Clothing)';
@@ -3471,11 +3495,14 @@
       setBadge('nav-bills-badge', role === 'admin' ? billCount : 0);
       setBadge('sb-bills-badge', role === 'admin' ? billCount : 0);
 
+      const yt = state.ytSummary || { totalSubs: 0, totalViews28: 0, totalEpisodes: 0 };
+      const notesCount = (state.quickNotes || []).length;
+      document.getElementById('sb-drive-link').href = state.driveRootUrl || 'https://drive.google.com/drive/my-drive';
+
       if (role === 'admin' && state.finance) {
         const f = state.finance;
-        const yt = state.ytSummary || { totalSubs: 0, totalViews28: 0, totalEpisodes: 0 };
 
-        // Mobile Hero Stats
+        // Mobile Hero Stats (Admin)
         document.getElementById('s-decide').textContent = String(decideCount);
         document.getElementById('s-bills').textContent = String(billCount);
         document.getElementById('s-videos').textContent = String(vidCount);
@@ -3483,7 +3510,7 @@
         document.getElementById('tile-bills').className = 'stat-glass' + (billCount > 0 ? ' urgent' : '');
         document.getElementById('tile-videos').className = 'stat-glass' + (vidCount > 0 ? ' urgent' : '');
 
-        // Desktop Top 4 KPI Cards
+        // Desktop Top 4 KPI Cards (Admin)
         document.getElementById('dk-decide').textContent = String(decideCount + vidCount);
         document.getElementById('dk-decide-sub').textContent = (decideCount + vidCount) === 0 ? 'All approvals clear ✓' : (decideCount + ' task(s) · ' + vidCount + ' video(s)');
         document.getElementById('dk-views').textContent = Number(yt.totalViews28 || 0).toLocaleString('en-IN');
@@ -3493,23 +3520,39 @@
         document.getElementById('dk-bills').textContent = billCount === 0 ? '₹0' : fmtINR(f.unpaidBillsTotal);
         document.getElementById('dk-bills-sub').textContent = billCount + ' unpaid bill(s) · ' + fmtINR(f.companySpent) + ' spent';
 
-        // Sidebar external links
+        // Sidebar external links (Admin only)
         document.getElementById('sb-sheet-link').href = state.spreadsheetUrl || '#';
         document.getElementById('open-sheet-btn').href = state.spreadsheetUrl || '#';
-        document.getElementById('sb-drive-link').href = state.driveRootUrl || 'https://drive.google.com/drive/my-drive';
 
-        // Mobile Finance Snapshot
+        // Mobile Finance Snapshot (Admin only)
         const resortLinked = Boolean(f.resortExternalLinked) || Number(f.resortSpent || 0) > 0 || Number(f.resortBudget || 0) > 0;
         document.getElementById('k-resort-amt').textContent = resortLinked ? fmtINR(f.resortSpent) : 'Pending';
         document.getElementById('k-resort-sub').textContent = resortLinked ? (f.resortUtilPct + '% of ' + fmtINR(f.resortBudget)) : 'Waiting for Resort Sheet';
         document.getElementById('k-comp').textContent = fmtINR(f.companySpent);
         document.getElementById('k-unpaid-sub').textContent = f.unpaidBillsCount + ' bill(s) to pay';
 
-        renderBizGrid(state);
-        renderHomeWidgets(state);
-        renderMedia();
         renderFinanceHub(state);
+      } else {
+        // Team KPI Cards & Mobile Hero (identical layout, zero approvals or confidential finance)
+        const openTeamCount = (state.tasks || []).length;
+        const activeEps = (state.ytEpisodes || []).length || (yt.totalEpisodes || 0);
+        document.getElementById('s-decide').textContent = String(openTeamCount);
+        document.getElementById('s-bills').textContent = String(activeEps);
+        document.getElementById('s-videos').textContent = String(notesCount);
+
+        document.getElementById('dk-decide').textContent = String(activeEps);
+        document.getElementById('dk-decide-sub').textContent = 'Across 4 YouTube channels';
+        document.getElementById('dk-views').textContent = Number(yt.totalViews28 || 0).toLocaleString('en-IN');
+        document.getElementById('dk-views-sub').textContent = fmtCompact(yt.totalSubs) + ' subs · ' + activeEps + ' active eps';
+        document.getElementById('dk-tasks').textContent = String(openTeamCount);
+        document.getElementById('dk-tasks-sub').textContent = openTeamCount === 0 ? 'All tasks complete ✓' : 'Open across crew';
+        document.getElementById('dk-bills').textContent = String(notesCount);
+        document.getElementById('dk-bills-sub').textContent = 'Shared studio & crew notes';
       }
+
+      renderBizGrid(state);
+      renderHomeWidgets(state);
+      renderMedia();
 
       document.getElementById('ocr-status-msg').textContent = state.hasGeminiKey
         ? 'Auto-Read Ready — snap a bill and we fill the form for you'
