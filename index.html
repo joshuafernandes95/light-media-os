@@ -2264,6 +2264,42 @@
       `).join('');
     }
 
+    function cleanTaskTitle(title) {
+      let s = String(title || '').trim();
+      s = s.replace(/^Gate\s*\d+\s*(Script|Final\s*Video|Topic)?\s*Approval\s*:\s*/i, '');
+      s = s.replace(/^Review\s+(EP\d+)\s+Pre-Shoot\s+Dossier\s*\(([^)]+)\)/i, '$1 — $2');
+      s = s.replace(/^Review\s+/i, '');
+      return s.trim() || String(title || '').trim();
+    }
+
+    function isImportantTask(t) {
+      if (!t) return false;
+      const isDrD = t.projectId === 'PRJ-001' || /dr\.?\s*d/i.test(String(t.projectName || ''));
+      const isShort = /\bshort\b/i.test(String(t.title || ''));
+      const pri = String(t.priority || '').toLowerCase();
+      return (isDrD && !isShort) || pri === 'urgent' || pri === 'high';
+    }
+
+    function openNoteForTask(title, projectName) {
+      const clean = cleanTaskTitle(title);
+      switchTab('notes');
+      resetQuickNoteForm();
+      const titleEl = document.getElementById('qn-title');
+      const tagEl = document.getElementById('qn-tag');
+      const bodyEl = document.getElementById('qn-body');
+      if (titleEl) titleEl.value = 'Note / Question: ' + clean.slice(0, 68);
+      if (tagEl) {
+        const pn = String(projectName || '').toLowerCase();
+        const opts = Array.from(tagEl.options).map(o => o.value);
+        const match = opts.find(v => pn.includes(v.toLowerCase())) || (pn.includes('dr. d') ? 'Dr. D Podcast' : (pn.includes('resort') ? 'Resort' : 'General'));
+        if (opts.includes(match)) tagEl.value = match;
+      }
+      if (bodyEl) {
+        bodyEl.placeholder = 'Write your note, feedback, or question about "' + clean + '"...';
+        setTimeout(() => { bodyEl.focus(); bodyEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 80);
+      }
+    }
+
     function sortTasksDrDFirst(list) {
       return (list || []).slice().sort((a, b) => {
         const rank = (t) => {
@@ -2349,18 +2385,23 @@
       // 3. Active Week Spotlight (Confirmed Team Tasks — Dr. D Podcast long-form always #1)
       const schedWrap = document.getElementById('home-schedule-body');
       const teamTasks = sortTasksDrDFirst((state.tasks || []).filter(t => t.confirmation !== 'Needs confirmation')).slice(0, 6);
+      const isAdmin = state.role === 'admin';
       if (teamTasks.length === 0) {
         schedWrap.innerHTML = '<div class="ok-bar" style="margin:0;"><span>No open team deliverables right now</span><span>✓</span></div>';
       } else {
         schedWrap.innerHTML = teamTasks.map(t => `
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #F1F5F9;flex-wrap:wrap;">
             <div style="min-width:0;flex:1;">
-              <div style="font-weight:700;font-size:0.96em;color:var(--ink);">${esc(t.title)}</div>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span style="font-weight:800;font-size:0.98em;color:var(--ink);">${esc(cleanTaskTitle(t.title))}</span>
+                ${isImportantTask(t) ? '<span class="badge badge-warn" style="font-size:10.5px;padding:2px 7px;">★ Important</span>' : ''}
+              </div>
               <div class="muted" style="margin-top:2px;">${esc(t.projectName.replace(' Channel', ''))}${t.assignee ? ' · <b>' + esc(t.assignee) + '</b>' : ''}${t.dueDate ? ' · Due ' + esc(fmtFriendlyDate(t.dueDate)) : ''}</div>
             </div>
-            <div style="display:flex;align-items:center;gap:8px;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
               ${resolveExternalUrl(t.sourceUrl) ? `<a class="link-pill" target="_blank" rel="noopener" href="${esc(resolveExternalUrl(t.sourceUrl))}">${esc(sourceLinkLabel(t.sourceUrl, t.title))}</a>` : ''}
-              <button class="btn btn-green btn-sm" onclick="taskAction(${t.rowNum}, 'done', '${esc(t.title)}')">Done</button>
+              <button class="btn btn-soft btn-sm" onclick="openNoteForTask('${esc(t.title)}', '${esc(t.projectName)}')">+ Add Note</button>
+              ${isAdmin ? `<button class="btn btn-green btn-sm" onclick="taskAction(${t.rowNum}, 'done', '${esc(t.title)}')">Done</button>` : ''}
             </div>
           </div>
         `).join('');
@@ -3443,29 +3484,34 @@
       }
 
       container.innerHTML = `<div class="cards-grid">${list.map(t => `
-        <div class="item-card">
+        <div class="item-card" style="${isImportantTask(t) ? 'border-color:#FCD34D;' : ''}">
           <div class="item-meta-row">
-            <span class="badge">${esc(t.projectName.replace(' Channel', ''))}</span>
-            ${t.assignee ? `<span class="badge badge-owner">${esc(t.assignee)}</span>` : '<span class="badge badge-warn">Unassigned</span>'}
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="badge">${esc(t.projectName.replace(' Channel', ''))}</span>
+              ${isImportantTask(t) ? '<span class="badge badge-warn">★ Important</span>' : ''}
+            </div>
+            ${t.assignee ? `<span class="badge badge-owner">${esc(t.assignee)}</span>` : ''}
           </div>
-          <div class="item-title">${esc(t.title)}</div>
+          <div class="item-title">${esc(cleanTaskTitle(t.title))}</div>
           ${t.blocker ? `<p class="item-desc">${esc(t.blocker)}</p>` : ''}
-          <div class="item-meta-row" style="margin-top:8px;">
-            ${t.dueDate ? `<span class="muted">Due: <b>${esc(fmtFriendlyDate(t.dueDate))}</b></span>` : '<span></span>'}
-            ${resolveExternalUrl(t.sourceUrl) ? `<a class="link-pill" target="_blank" rel="noopener" href="${esc(resolveExternalUrl(t.sourceUrl))}">${esc(sourceLinkLabel(t.sourceUrl, t.title))}</a>` : ''}
+          ${t.dueDate ? `<div class="item-meta-row" style="margin-top:6px;"><span class="muted">Target: <b>${esc(fmtFriendlyDate(t.dueDate))}</b></span><span></span></div>` : ''}
+          <div class="row-actions" style="margin-top:10px;">
+            ${resolveExternalUrl(t.sourceUrl) ? `<a class="btn btn-primary btn-flex" target="_blank" rel="noopener" href="${esc(resolveExternalUrl(t.sourceUrl))}">${esc(sourceLinkLabel(t.sourceUrl, t.title))}</a>` : ''}
+            <button class="btn btn-soft btn-flex" onclick="openNoteForTask('${esc(t.title)}', '${esc(t.projectName)}')">+ Add Note / Question</button>
           </div>
-          <div class="row-actions">
-            ${(role === 'admin' && t.confirmation === 'Needs confirmation')
+          ${role === 'admin' ? `
+          <div class="row-actions" style="margin-top:8px;">
+            ${t.confirmation === 'Needs confirmation'
               ? `
                 <button class="btn btn-green btn-flex" onclick="taskAction(${t.rowNum}, 'confirm', '${esc(t.title)}')">Approve</button>
                 <button class="btn btn-danger-soft btn-flex" onclick="taskAction(${t.rowNum}, 'dismiss', '${esc(t.title)}')">Dismiss</button>
               `
               : `
                 <button class="btn btn-green btn-flex" onclick="taskAction(${t.rowNum}, 'done', '${esc(t.title)}')">Mark Done</button>
-                ${role === 'admin' ? `<button class="btn btn-soft" onclick="openAssignModal(${t.rowNum}, '${esc(t.title)}', '${esc(t.assignee || '')}')">Assign</button>` : ''}
+                <button class="btn btn-soft" onclick="openAssignModal(${t.rowNum}, '${esc(t.title)}', '${esc(t.assignee || '')}')">Assign</button>
               `
             }
-          </div>
+          </div>` : ''}
         </div>
       `).join('')}</div>`;
     }
